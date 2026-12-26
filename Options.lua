@@ -12,7 +12,7 @@ ns.dbdefaults = {
 -- The money formats are shown as this price in the dropdown.  It's too small to have a
 -- separator, since that is a setting of its own.
 local SAMPLEPRICE = 1234567
-local MONEYFORMATS = {"coins", "rounded", "numbers", "labels"}
+local MONEYFORMATS = {"coins", "short", "numbers", "labels"}
 
 local SAMPLENUMBER = 1234567
 local SEPARATORS = {"comma", "space"}
@@ -22,6 +22,9 @@ local SEPARATORS = {"comma", "space"}
 local function UpgradeSettings()
 	local format = ns.db.moneyformat:match("^(%a+)-space$")
 	if format then ns.db.moneyformat, ns.db.separator = format, "space" end
+
+	-- Before 1.1.1 this format rounded prices up instead
+	if ns.db.moneyformat == "rounded" then ns.db.moneyformat = "short" end
 end
 
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The second money format no longer rounds prices up. It leaves out copper from 1 gold and silver from 100 gold instead, like Gnomish Inbox Shrinker.
+
 ## 1.1.0
 
 - Unlearned recipes, toys and heirlooms are no longer highlighted.
