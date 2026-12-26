@@ -70,6 +70,7 @@ function ns.RegisterOptions(onchange)
 		UpdatePreview()
 	end
 
+	Settings.RegisterInitializer(category, CreateSettingsListSectionHeaderInitializer("Appearance"))
 	AddDropdown(
 		category, "GnomishVendorShrinker_RowSize", "rowsize",
 		"Size", "The size of the rows in the vendor list",
