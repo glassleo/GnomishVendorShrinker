@@ -151,6 +151,7 @@ local function SetValue(self, i)
 
 	self.AltCurrency:SetValue(i)
 	self:SetAppearance(itemTexture, text, itemPrice, isUsable, ns.GetRowGradient(i))
+	self:SetAlpha(ns.GetRowAlpha(i))
 
 	-- Read by MerchantFrame_ConfirmExtendedItemCost
 	self.name, self.price = name, itemPrice

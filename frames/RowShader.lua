@@ -69,11 +69,16 @@ function ns.GetRowTextColor(index)
 	local link = GetMerchantItemLink(index)
 	if not link then return QUALITY_COLORS.default end
 
-	-- Grey out if already known
-	if Knowable(link) and ns.knowns[link] then return QUALITY_COLORS[0] end
-
 	local _, _, quality = C_Item.GetItemInfo(link)
 	return QUALITY_COLORS[quality or 1]
+end
+
+
+-- Fades out the whole row if the item is already known
+function ns.GetRowAlpha(index)
+	local link = GetMerchantItemLink(index)
+	if link and Knowable(link) and ns.knowns[link] then return ns.db.knownopacity end
+	return 1
 end
 
 

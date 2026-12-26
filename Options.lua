@@ -5,7 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
-	unavailablecolor = "ffff0000",
+	unavailablecolor = "ffff0000", knownopacity = 0.35,
 }
 
 
@@ -51,6 +51,20 @@ local function AddColor(category, variable, key, name, tooltip, onchange)
 	)
 	setting:SetValueChangedCallback(onchange)
 	Settings.CreateColorSwatch(category, setting, tooltip)
+end
+
+
+-- A slider in steps of 5%, saved as a number from 0 to 1
+local function AddOpacity(category, variable, key, name, tooltip, onchange)
+	local setting = Settings.RegisterAddOnSetting(
+		category, variable, key, ns.db,
+		Settings.VarType.Number, name, ns.dbdefaults[key]
+	)
+	setting:SetValueChangedCallback(onchange)
+
+	local options = Settings.CreateSliderOptions(0.1, 1, 0.05)
+	options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, FormatPercentageRounded)
+	Settings.CreateSlider(category, setting, options, tooltip)
 end
 
 
@@ -131,6 +145,11 @@ function ns.RegisterOptions(onchange)
 	AddColor(
 		category, "GnomishVendorShrinker_UnavailableColor", "unavailablecolor",
 		"Unavailable items", "The highlight for items you can't use",
+		OnChange
+	)
+	AddOpacity(
+		category, "GnomishVendorShrinker_KnownOpacity", "knownopacity",
+		"Known item opacity", "How visible recipes, mounts, pets, toys, cosmetics and heirlooms are when you already have them",
 		OnChange
 	)
 	AddDropdown(
