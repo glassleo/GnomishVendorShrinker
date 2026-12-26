@@ -28,7 +28,7 @@ end
 
 local DEFAULT_GRAD = {CreateColor(0, 1, 0, 0.75), CreateColor(0, 1, 0, 0)} -- green
 local GRADS = {
-	red = {CreateColor(1, 0, 0, 0.75), CreateColor(1, 0, 0, 0)},
+	red = {CreateColor(1, 0, 0, 0.45), CreateColor(1, 0, 0, 0)},
 	[1] = {CreateColor(1, 1, 1, 0.75), CreateColor(1, 1, 1, 0)}, -- white
 	[2] = DEFAULT_GRAD, -- green
 	[3] = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)}, -- blue
