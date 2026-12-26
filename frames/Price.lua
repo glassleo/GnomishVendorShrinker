@@ -24,6 +24,13 @@ function ns.LabeledGSC(cash)
 end
 
 
+-- Rounds a price up to whole gold, or to whole silver if it's less than 1 gold
+function ns.RoundUpPrice(cash)
+	local unit = cash >= 10000 and 10000 or cash >= 100 and 100 or 1
+	return math.ceil(cash / unit) * unit
+end
+
+
 -- The coins are separate textures.  With icons inside the text (as made by
 -- GetMoneyString) the game measures the width wrong, and the coins don't line up
 -- from row to row.
@@ -61,6 +68,8 @@ local function SetPrice(self, price)
 		coin.text:Hide()
 	end
 	self.text:SetText("")
+
+	if ns.db.moneyformat == "rounded" then price = ns.RoundUpPrice(price) end
 
 	local width = 0
 	if price > 0 then

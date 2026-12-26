@@ -82,6 +82,7 @@ function ns.RegisterOptions(onchange)
 		"Money format", "How gold, silver and copper prices are shown",
 		{
 			{"coins", GetMoneyString(SAMPLEPRICE, true)},
+			{"rounded", GetMoneyString(ns.RoundUpPrice(SAMPLEPRICE), true)},
 			{"numbers", ns.GSC(SAMPLEPRICE)},
 			{"labels", ns.LabeledGSC(SAMPLEPRICE)},
 		},

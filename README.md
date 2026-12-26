@@ -12,8 +12,8 @@ GnomishAuctionShrinker.  GVS brings an interface similar to Auctioneer's
 * Ctrl- and shift-click behave as default (dress-up and paste link, respectively)
 * Recipes you do not yet know are highlighted in blue
 * Items you cannot use are highlighted in red
-* Small, medium or large rows, and prices with coin icons or in one of two
-  compact formats, picked in the game's options under AddOns
+* Small, medium or large rows, and prices with coin icons (exact or rounded up)
+  or in one of two compact formats, picked in the game's options under AddOns
 * Search box to help you find that item you're after on a vendor with hundreds of items
 
 ## Un-features
