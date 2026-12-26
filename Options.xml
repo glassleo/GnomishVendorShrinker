@@ -9,11 +9,6 @@
 						<Anchor point="LEFT" x="52" y="3"/>
 					</Anchors>
 				</FontString>
-				<FontString parentKey="Price" inherits="NumberFontNormal" justifyH="LEFT">
-					<Anchors>
-						<Anchor point="LEFT" relativePoint="CENTER" x="-40" y="3"/>
-					</Anchors>
-				</FontString>
 			</Layer>
 		</Layers>
 	</Frame>

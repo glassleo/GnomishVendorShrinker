@@ -112,14 +112,6 @@ local function BuyItem(self, fullstack)
 end
 
 
--- Also used by the preview in the options panel
-function ns.FormatPrice(price)
-	if price <= 0 then return "" end
-	if ns.db.moneyformat == "numbers" then return ns.GSC(price) end
-	return GetMoneyString(price, true)
-end
-
-
 local function SetValue(self, i)
 	self:SetID(i)
 	self:Show()
@@ -155,7 +147,7 @@ local function SetValue(self, i)
 	if extendedCost then
 		self.link, self.texture, self.extendedCost = link, itemTexture, true
 	end
-	self.ItemPrice:SetText(ns.FormatPrice(itemPrice))
+	self.ItemPrice:SetPrice(itemPrice)
 	if itemPrice > 0 then
 		self.Price = itemPrice
 	end
@@ -172,7 +164,7 @@ local function SetLayout(self, layout)
 	self.iconframe:SetSize(layout.icon, layout.icon)
 	self.ItemName:SetFontObject(layout.namefont)
 	self.ItemName:SetMaxLines(layout.namelines)
-	self.ItemPrice:SetFontObject(layout.pricefont)
+	self.ItemPrice:SetFont(layout.pricefont)
 	self.AltCurrency.font = layout.costfont
 end
 
@@ -211,7 +203,7 @@ function ns.NewMerchantItemFrame(parent)
 	popout:SetSize(POPOUTHEIGHT/2, POPOUTHEIGHT)
 	frame.popout = popout
 
-	local ItemPrice = frame:CreateFontString(nil, nil, "NumberFontNormal")
+	local ItemPrice = ns.NewPriceFrame(frame, "NumberFontNormal")
 	ItemPrice:SetPoint('RIGHT', popout, "LEFT", -2, 0)
 	frame.ItemPrice = ItemPrice
 

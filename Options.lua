@@ -28,16 +28,18 @@ end
 -- Returns a function that updates the sample
 local SAMPLEPRICE = 12345678
 local function AddPricePreview(category)
-	local text
-	local function Update()
-		if text then text:SetText(ns.FormatPrice(SAMPLEPRICE)) end
-	end
+	local price = ns.NewPriceFrame(UIParent, "NumberFontNormal")
+	price:Hide()
+	local function Update() price:SetPrice(SAMPLEPRICE) end
 
 	local initializer = Settings.CreateElementInitializer(
 		"GnomishVendorShrinkerPricePreviewTemplate", {name = "Preview"}
 	)
 	function initializer:InitFrame(frame)
-		text = frame.Price
+		price:SetParent(frame)
+		price:ClearAllPoints()
+		price:SetPoint("LEFT", frame, "CENTER", -40, 3)
+		price:Show()
 		Update()
 	end
 	Settings.RegisterInitializer(category, initializer)
