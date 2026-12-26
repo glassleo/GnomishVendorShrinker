@@ -34,26 +34,23 @@ local function RecipeNeedsRank(link)
 end
 
 
--- Also used by the preview in the options
-ns.unusablegradient = {CreateColor(1, 0, 0, 0.3), CreateColor(1, 0, 0, 0)} -- red
-ns.unlearnedgradient = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)} -- blue
+-- Fades out the color from the options to the right
+function ns.GetUnavailableGradient()
+	local r, g, b = CreateColorFromHexString(ns.db.unavailablecolor):GetRGB()
+	return {CreateColor(r, g, b, 0.3), CreateColor(r, g, b, 0)}
+end
 
 
 -- Returns nil if the row should have no background
 function ns.GetRowGradient(index)
 	local link = GetMerchantItemLink(index)
-	if not (link and Knowable(link)) then
-		local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
-		return not isUsable and ns.unusablegradient or nil
+	if link and Knowable(link) then
+		if ns.knowns[link] then return nil end
+		if RecipeNeedsRank(link) then return ns.GetUnavailableGradient() end
 	end
 
-	if ns.knowns[link] then
-		return nil
-	elseif RecipeNeedsRank(link) then
-		return ns.unusablegradient
-	else
-		return ns.unlearnedgradient
-	end
+	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
+	return not isUsable and ns.GetUnavailableGradient() or nil
 end
 
 
@@ -72,16 +69,22 @@ function ns.GetRowTextColor(index)
 	local link = GetMerchantItemLink(index)
 	if not link then return QUALITY_COLORS.default end
 
-	-- Grey out if already known
-	if Knowable(link) and ns.knowns[link] then return QUALITY_COLORS[0] end
-
 	local _, _, quality = C_Item.GetItemInfo(link)
 	return QUALITY_COLORS[quality or 1]
 end
 
 
+-- Fades out the whole row if the item is already known
+function ns.GetRowAlpha(index)
+	local link = GetMerchantItemLink(index)
+	if link and Knowable(link) and ns.knowns[link] then return ns.db.knownopacity end
+	return 1
+end
+
+
 function ns.GetRowVertexColor(isUsable)
-	if isUsable then return 1.0, 1.0, 1.0
-	else             return 0.9, 0.0, 0.0
-	end
+	if isUsable then return 1.0, 1.0, 1.0 end
+
+	local r, g, b = CreateColorFromHexString(ns.db.unavailablecolor):GetRGB()
+	return r * 0.9, g * 0.9, b * 0.9
 end

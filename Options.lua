@@ -5,6 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
+	unavailablecolor = "ffff0000", knownopacity = 0.5,
 }
 
 
@@ -38,6 +39,32 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 		return container:GetData()
 	end
 	Settings.CreateDropdown(category, setting, GetOptions, tooltip)
+end
+
+
+-- The color is saved as a string like "ffff0000", alpha first.  The color picker doesn't
+-- have opacity, so the alpha is not used.
+local function AddColor(category, variable, key, name, tooltip, onchange)
+	local setting = Settings.RegisterAddOnSetting(
+		category, variable, key, ns.db,
+		Settings.VarType.String, name, ns.dbdefaults[key]
+	)
+	setting:SetValueChangedCallback(onchange)
+	Settings.CreateColorSwatch(category, setting, tooltip)
+end
+
+
+-- A slider in steps of 5%, saved as a number from 0 to 1
+local function AddOpacity(category, variable, key, name, tooltip, onchange)
+	local setting = Settings.RegisterAddOnSetting(
+		category, variable, key, ns.db,
+		Settings.VarType.Number, name, ns.dbdefaults[key]
+	)
+	setting:SetValueChangedCallback(onchange)
+
+	local options = Settings.CreateSliderOptions(0.1, 1, 0.05)
+	options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, FormatPercentageRounded)
+	Settings.CreateSlider(category, setting, options, tooltip)
 end
 
 
@@ -113,6 +140,16 @@ function ns.RegisterOptions(onchange)
 		category, "GnomishVendorShrinker_Separator", "separator",
 		"Large numbers", "How thousands are separated in large prices",
 		separatorchoices,
+		OnChange
+	)
+	AddColor(
+		category, "GnomishVendorShrinker_UnavailableColor", "unavailablecolor",
+		"Unavailable items", "The highlight for items you can't use",
+		OnChange
+	)
+	AddOpacity(
+		category, "GnomishVendorShrinker_KnownOpacity", "knownopacity",
+		"Known item opacity", "Fades out items you have already learned or collected. Lower values make them fainter.",
 		OnChange
 	)
 	AddDropdown(

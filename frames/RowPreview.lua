@@ -19,17 +19,11 @@ local ITEMS = {
 		texture = "Interface\\Icons\\INV_Sword_04",
 	},
 	{
-		name = "Timely Buzzbee", quality = 4, price = 0, isUsable = true,
+		name = "Timely Buzzbee", quality = 4, price = 0, isUsable = true, isKnown = true,
 		id = 232624, -- a mount, its icon comes from the game
-		isUnlearned = true, currency = TIMEWARPED_BADGE, amount = 5000,
+		currency = TIMEWARPED_BADGE, amount = 5000,
 	},
 }
-
-
-local function GetGradient(item)
-	if not item.isUsable then return ns.unusablegradient end
-	if item.isUnlearned then return ns.unlearnedgradient end
-end
 
 
 -- Updates the rows to the current options
@@ -45,8 +39,9 @@ local function Update(self)
 		row:SetAppearance(
 			item.texture or C_Item.GetItemIconByID(item.id),
 			ns.qualitycolors[item.quality].. item.name, item.price,
-			item.isUsable, GetGradient(item)
+			item.isUsable, not item.isUsable and ns.GetUnavailableGradient() or nil
 		)
+		row:SetAlpha(item.isKnown and ns.db.knownopacity or 1)
 	end
 	self:SetHeight(layout.height * #ITEMS + PADDING*2)
 end
