@@ -6,6 +6,10 @@ ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {rowsize = "medium", moneyformat = "coins"}
 
 
+-- The money formats are shown as this price in the dropdown
+local SAMPLEPRICE = 12345678
+
+
 -- `choices` is a list of {value, label} pairs
 local function AddDropdown(category, variable, key, name, tooltip, choices, onchange)
 	local setting = Settings.RegisterAddOnSetting(
@@ -23,31 +27,6 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 end
 
 
--- Adds a row that shows a sample price in the chosen format
---
--- Returns a function that updates the sample
-local SAMPLEPRICE = 12345678
-local function AddPricePreview(category)
-	local price = ns.NewPriceFrame(UIParent, "NumberFontNormal")
-	price:Hide()
-	local function Update() price:SetPrice(SAMPLEPRICE) end
-
-	local initializer = Settings.CreateElementInitializer(
-		"GnomishVendorShrinkerPricePreviewTemplate", {name = "Preview"}
-	)
-	function initializer:InitFrame(frame)
-		price:SetParent(frame)
-		price:ClearAllPoints()
-		price:SetPoint("LEFT", frame, "CENTER", -40, 3)
-		price:Show()
-		Update()
-	end
-	Settings.RegisterInitializer(category, initializer)
-
-	return Update
-end
-
-
 -- `onchange` is called after the player changes any option
 function ns.RegisterOptions(onchange)
 	local category = Settings.RegisterVerticalLayoutCategory("Gnomish Vendor Shrinker")
@@ -58,18 +37,12 @@ function ns.RegisterOptions(onchange)
 		{{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}},
 		onchange
 	)
-
-	local UpdatePreview
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money display", "How gold, silver and copper prices are shown",
-		{{"coins", "Default"}, {"numbers", "Compact"}},
-		function()
-			onchange()
-			UpdatePreview()
-		end
+		{{"coins", GetMoneyString(SAMPLEPRICE, true)}, {"numbers", ns.GSC(SAMPLEPRICE)}},
+		onchange
 	)
-	UpdatePreview = AddPricePreview(category)
 
 	Settings.RegisterAddOnCategory(category)
 end

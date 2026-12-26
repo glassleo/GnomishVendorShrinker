@@ -30,7 +30,6 @@ frames\QtyPopout.lua
 frames\RowShader.lua
 frames\SearchField.lua
 
-Options.xml
 Options.lua
 Init.lua
 KnownScanner.lua
