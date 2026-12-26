@@ -20,7 +20,6 @@ function ns.NewMainFrame()
 
 		if i == 1 then
 			row:SetPoint("TOPLEFT")
-			row:SetPoint("RIGHT", -19, 0)
 		else
 			row:SetPoint("TOPLEFT", rows[i-1], "BOTTOMLEFT")
 			row:SetPoint("RIGHT", rows[i-1])
@@ -40,6 +39,10 @@ function ns.NewMainFrame()
 		end
 
 		scrollbar:SetRows(#matches, NUMROWS)
+
+		-- The other rows are anchored to the first, so they all follow its width
+		rows[1]:SetPoint("RIGHT", scrollbar:IsShown() and -19 or 0, 0)
+
 		for i,row in ipairs(rows) do
 			local index = matches[scrollbar.offset + i]
 			if index then row:SetValue(index) else row:Hide() end
