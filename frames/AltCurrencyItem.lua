@@ -42,7 +42,7 @@ end
 
 
 local function GetTextColor(price, link)
-	if link and (GetQtyOwned(link) < price) then return "|cffff9999" end
+	if link and (GetQtyOwned(link) < price) then return "|cffff2020" end
 	return ""
 end
 
