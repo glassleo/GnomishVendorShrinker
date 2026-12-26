@@ -3,7 +3,7 @@ local myname, ns = ...
 
 
 ns.dbname = "GnomishVendorShrinkerDB"
-ns.dbdefaults = {rowsize = "medium", moneyformat = "coins", splitstack = "button"}
+ns.dbdefaults = {rowsize = "medium", moneyformat = "coins", splitstack = "both"}
 
 
 -- The money formats are shown as this price in the dropdown
