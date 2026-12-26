@@ -3,8 +3,10 @@
 ## Title: GnomishVendorShrinker
 ## Notes: Compact scrolling vendor frame
 ## Author: Tekkub Stoutwrithe
+## Version: 1.0.0
 ## SavedVariables: GnomishVendorShrinkerDB
-## IconTexture: 4548849
+## IconTexture: Interface\AddOns\GnomishVendorShrinker\icon.png
+## X-Curse-Project-ID: 1906814
 
 ## Category: Inventory
 ## Category-deDE: Inventar
