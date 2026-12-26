@@ -21,6 +21,8 @@ function ns.OnLoad()
 	GVS:SetHeight(294)
 	GVS:SetPoint("TOPLEFT", MerchantFrame, 8, -67)
 
+	ns.RegisterOptions(function() GVS:ApplyOptions() end)
+
 	-- Reanchor the buyback button, it acts weird when switching tabs otherwise...
 	MerchantBuyBackItem:ClearAllPoints()
 	MerchantBuyBackItem:SetPoint("BOTTOMRIGHT", -7, 33)

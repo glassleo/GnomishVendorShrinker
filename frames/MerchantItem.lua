@@ -3,8 +3,7 @@ local myname, ns = ...
 
 
 local GAP = 4
-local HEIGHT = 21
-local ICONSIZE = 17
+local POPOUTHEIGHT = 21
 
 
 local function PriceIsAltCurrency(index)
@@ -45,6 +44,9 @@ local function OnClick(self, button)
 
 	if IsAltKeyDown() and not hasaltcurrency then
 		self:BuyItem(true)
+
+	elseif ns.db.splitstack ~= "button" and button == "RightButton" and IsShiftKeyDown() then
+		ns.OpenSplitStack(self, id)
 
 	elseif IsModifiedClick() then
 		HandleModifiedItemClick(GetMerchantItemLink(id))
@@ -113,6 +115,26 @@ local function BuyItem(self, fullstack)
 end
 
 
+-- Everything that is visible on the row, except for the alt currency
+--
+--     text - the item's name, with color codes and counts
+-- gradient - colors for the background, nil for no background
+local function SetAppearance(self, texture, text, price, isUsable, gradient)
+	if gradient then self.backdrop:SetGradient("HORIZONTAL", unpack(gradient)) end
+	self.backdrop:SetShown(gradient ~= nil)
+
+	self.icon:SetTexture(texture)
+	self.icon:SetVertexColor(ns.GetRowVertexColor(isUsable))
+
+	self.ItemName:SetText(text)
+	self.ItemPrice:SetPrice(price)
+
+	-- End the name where the cost starts, so long names wrap instead of overlapping
+	local cost = self.AltCurrency:IsShown() and self.AltCurrency or self.ItemPrice
+	self.ItemName:SetPoint("RIGHT", cost, "LEFT", -GAP, 0)
+end
+
+
 local function SetValue(self, i)
 	self:SetID(i)
 	self:Show()
@@ -120,22 +142,15 @@ local function SetValue(self, i)
 	local name, itemTexture, itemPrice, itemStackCount, numAvailable, isUsable, extendedCost = ns.GetMerchantItemInfo(i)
 	local link = GetMerchantItemLink(i)
 
-	local gradient, shown = ns.GetRowGradient(i)
-	self.backdrop:SetGradient("HORIZONTAL", unpack(gradient))
-	self.backdrop:SetShown(shown)
-
-	self.icon:SetTexture(itemTexture)
-	self.icon:SetVertexColor(ns.GetRowVertexColor(i))
-
 	local textcolor = ns.GetRowTextColor(i)
 	local text =
 		(numAvailable > -1 and ("["..numAvailable.."] ") or "")..
 		textcolor..
 		(name or "<Loading item data>")..
 		(itemStackCount > 1 and ("|r x"..itemStackCount) or "")
-	self.ItemName:SetText(text)
 
 	self.AltCurrency:SetValue(i)
+	self:SetAppearance(itemTexture, text, itemPrice, isUsable, ns.GetRowGradient(i))
 
 	-- Read by MerchantFrame_ConfirmExtendedItemCost
 	self.name, self.price = name, itemPrice
@@ -145,23 +160,37 @@ local function SetValue(self, i)
 		self.link, self.texture, self.extendedCost = link, itemTexture, true
 	end
 	if itemPrice > 0 then
-		self.ItemPrice:SetText(ns.GSC(itemPrice))
 		self.Price = itemPrice
 	end
 	if extendedCost and (itemPrice <= 0) then
-		self.ItemPrice:SetText("")
 		self.Price = 0
-	elseif extendedCost and (itemPrice > 0) then
-		self.ItemPrice:SetText(ns.GSC(itemPrice))
-	else
+	elseif not extendedCost then
 		self.extendedCost = nil
+	end
+end
+
+
+local function SetLayout(self, layout)
+	self:SetHeight(layout.height)
+	self.iconframe:SetSize(layout.icon, layout.icon)
+	self.ItemName:SetFontObject(layout.namefont)
+	self.ItemName:SetMaxLines(layout.namelines)
+	self.ItemPrice:SetFont(layout.pricefont)
+	self.AltCurrency.font = layout.costfont
+
+	-- Without the arrow button, the price moves to the edge of the row
+	local hasbutton = ns.db.splitstack ~= "click"
+	self.popout:SetShown(hasbutton)
+	if hasbutton then
+		self.ItemPrice:SetPoint("RIGHT", self.popout, "LEFT", -2, 0)
+	else
+		self.ItemPrice:SetPoint("RIGHT", -4, 0)
 	end
 end
 
 
 function ns.NewMerchantItemFrame(parent)
 	local frame = CreateFrame("Button", nil, parent)
-	frame:SetHeight(HEIGHT)
 
 	frame:SetHighlightTexture("Interface\\HelpFrame\\HelpFrameButton-Highlight")
 	frame:GetHighlightTexture():SetTexCoord(0, 1, 0, 0.578125)
@@ -172,9 +201,12 @@ function ns.NewMerchantItemFrame(parent)
 	frame:SetScript("OnDragStart", OnDragStart)
 	frame:SetScript("OnEnter", OnEnter)
 	frame:SetScript("OnLeave", OnLeave)
+	frame:SetScript("OnHide", ns.CloseSplitStack)
 
 	frame.BuyItem = BuyItem
+	frame.SetAppearance = SetAppearance
 	frame.SetValue = SetValue
+	frame.SetLayout = SetLayout
 
 	local backdrop = frame:CreateTexture(nil, "BACKGROUND")
 	backdrop:SetAllPoints()
@@ -182,20 +214,18 @@ function ns.NewMerchantItemFrame(parent)
 	frame.backdrop = backdrop
 
 	local icon = CreateFrame('Frame', nil, frame)
-	icon:SetHeight(ICONSIZE)
-	icon:SetWidth(ICONSIZE)
 	icon:SetPoint('LEFT', 2, 0)
+	frame.iconframe = icon
 
 	frame.icon = icon:CreateTexture(nil, "BORDER")
 	frame.icon:SetAllPoints()
 
 	local popout = ns.NewQtyPopoutFrame(frame)
 	popout:SetPoint("RIGHT")
-	popout:SetSize(HEIGHT/2, HEIGHT)
+	popout:SetSize(POPOUTHEIGHT/2, POPOUTHEIGHT)
 	frame.popout = popout
 
-	local ItemPrice = frame:CreateFontString(nil, nil, "NumberFontNormal")
-	ItemPrice:SetPoint('RIGHT', popout, "LEFT", -2, 0)
+	local ItemPrice = ns.NewPriceFrame(frame, "NumberFontNormal")
 	frame.ItemPrice = ItemPrice
 
 	local AltCurrency = ns.NewAltCurrencyFrame(frame)
@@ -204,7 +234,6 @@ function ns.NewMerchantItemFrame(parent)
 
 	local ItemName = frame:CreateFontString(nil, nil, "GameFontNormalSmall")
 	ItemName:SetPoint("LEFT", icon, "RIGHT", GAP, 0)
-	ItemName:SetPoint("RIGHT", AltCurrency, "LEFT", -GAP, 0)
 	ItemName:SetJustifyH("LEFT")
 	frame.ItemName = ItemName
 

@@ -6,7 +6,33 @@ local ItemSearch = ns.LibItemSearch
 ns.LibItemSearch = nil
 
 
-local NUMROWS = 14
+-- The rows always fill the same height, so larger rows means fewer of them
+local LAYOUTS = {
+	small = {
+		rows = 14, height = 21, icon = 17, step = 5,
+		namefont = "GameFontNormalSmall", namelines = 2,
+		pricefont = "NumberFontNormal",
+		costfont = "NumberFontNormalSmall",
+	},
+	medium = {
+		rows = 10, height = 29.4, icon = 24, step = 4,
+		namefont = "GameFontNormalSmall2", namelines = 2,
+		pricefont = "NumberFontNormal",
+		costfont = "NumberFontNormalSmall",
+	},
+	large = {
+		rows = 7, height = 42, icon = 34, step = 3,
+		namefont = "GameFontNormal", namelines = 3,
+		pricefont = "NumberFontNormalLarge",
+		costfont = "NumberFontNormal",
+	},
+}
+local MAXROWS = LAYOUTS.small.rows
+
+
+function ns.GetRowLayout()
+	return LAYOUTS[ns.db.rowsize] or LAYOUTS.medium
+end
 
 
 function ns.NewMainFrame()
@@ -15,7 +41,7 @@ function ns.NewMainFrame()
 	local search = ns.NewSearchField(GVS)
 
 	local rows = {}
-	for i=1,NUMROWS do
+	for i=1,MAXROWS do
 		local row = ns.NewMerchantItemFrame(GVS)
 
 		if i == 1 then
@@ -28,7 +54,7 @@ function ns.NewMainFrame()
 		rows[i] = row
 	end
 
-	local scrollbar
+	local layout, scrollbar
 	local function Refresh()
 		local searchstring = search:GetText()
 		local matches = {}
@@ -38,22 +64,34 @@ function ns.NewMainFrame()
 			end
 		end
 
-		scrollbar:SetRows(#matches, NUMROWS)
+		scrollbar:SetRows(#matches, layout.rows)
 
 		-- The other rows are anchored to the first, so they all follow its width
 		rows[1]:SetPoint("RIGHT", scrollbar:IsShown() and -19 or 0, 0)
 
 		for i,row in ipairs(rows) do
-			local index = matches[scrollbar.offset + i]
+			local index = i <= layout.rows and matches[scrollbar.offset + i]
 			if index then row:SetValue(index) else row:Hide() end
 		end
 	end
 
-	scrollbar = ns.NewScrollBar(GVS, 5, Refresh)
+	scrollbar = ns.NewScrollBar(GVS, Refresh)
 	scrollbar:SetPoint("TOPRIGHT", -5, -2)
 	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
 
-	search:SetScript("OnTextChanged", Refresh)
+	local function ApplyLayout()
+		layout = ns.GetRowLayout()
+		scrollbar.step = layout.step
+		for _,row in ipairs(rows) do row:SetLayout(layout) end
+	end
+	ApplyLayout()
+
+	function GVS:ApplyOptions()
+		ApplyLayout()
+		if self:IsVisible() then Refresh() end
+	end
+
+	search:HookScript("OnTextChanged", Refresh)
 
 	GVS:EnableMouseWheel(true)
 	GVS:SetScript("OnMouseWheel", function(self, value)

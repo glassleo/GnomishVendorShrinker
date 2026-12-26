@@ -3,8 +3,20 @@
 ## Title: GnomishVendorShrinker
 ## Notes: Compact scrolling vendor frame
 ## Author: Tekkub Stoutwrithe
-## X-Category: Misc
-## X-Icon: Interface\Icons\INV_Misc_Toy_07
+## SavedVariables: GnomishVendorShrinkerDB
+## IconTexture: 4548849
+
+## Category: Inventory
+## Category-deDE: Inventar
+## Category-esES: Inventario
+## Category-esMX: Inventario
+## Category-frFR: Inventaire
+## Category-itIT: Inventario
+## Category-koKR: 소지품
+## Category-ptBR: Inventário
+## Category-ruRU: Инвентарь
+## Category-zhCN: 物品栏
+## Category-zhTW: 物品欄
 
 ## LoadManagers: AddonLoader
 ## X-LoadOn-Merchant: true
@@ -15,7 +27,6 @@ externals\itemid.lua
 externals\size_to_fit.lua
 externals\tooltip_scanner.lua
 externals\ui-scrollbar.lua
-externals\ui-textinput.lua
 
 MerchantInfo.lua
 
@@ -25,9 +36,13 @@ frames\AltCurrency.lua
 frames\AltCurrencyItem.lua
 frames\MainFrame.lua
 frames\MerchantItem.lua
+frames\Price.lua
 frames\QtyPopout.lua
+frames\RowPreview.lua
 frames\RowShader.lua
 frames\SearchField.lua
 
+Options.xml
+Options.lua
 Init.lua
 KnownScanner.lua
