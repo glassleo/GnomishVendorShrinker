@@ -11,7 +11,7 @@ local NUMROWS, SCROLLSTEP = 14, 5
 
 local function Hide(frame)
 	frame:Hide()
-	frame.Show = frame.Hide
+	hooksecurefunc(frame, "Show", frame.Hide)
 end
 
 

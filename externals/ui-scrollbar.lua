@@ -32,7 +32,7 @@ end
 
 
 local function Sound()
-	PlaySound("UChatScrollButton")
+	PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON)
 end
 
 
@@ -100,7 +100,7 @@ function ns.NewScrollBar(parent, offset, step)
 	f:HookScript("OnMinMaxChanged", UpdateUpDown)
 	f:HookScript("OnValueChanged", UpdateUpDown)
 
-	local border = CreateFrame("Frame", nil, f)
+	local border = CreateFrame("Frame", nil, f, "BackdropTemplate")
 	border:SetPoint("TOPLEFT", up, -5, 5)
 	border:SetPoint("BOTTOMRIGHT", down, 5, -3)
 	border:SetBackdrop(BACKDROP)

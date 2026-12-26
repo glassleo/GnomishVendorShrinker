@@ -1,4 +1,4 @@
-## Interface: 70000
+## Interface: 120107
 
 ## Title: GnomishVendorShrinker
 ## Notes: Compact scrolling vendor frame
@@ -16,6 +16,8 @@ externals\size_to_fit.lua
 externals\tooltip_scanner.lua
 externals\ui-scrollbar.lua
 externals\ui-textinput.lua
+
+MerchantInfo.lua
 
 LibItemSearch-1.0.lua
 

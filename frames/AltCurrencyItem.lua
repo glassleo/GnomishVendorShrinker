@@ -20,16 +20,16 @@ end
 
 
 local function GetCurencyCount(item)
-	for i=1,GetCurrencyListSize() do
-		local name, _, _, _, _, count = GetCurrencyListInfo(i)
-		if item == name then return count end
+	for _,id in ipairs(C_MerchantFrame.GetMerchantCurrencies() or {}) do
+		local info = C_CurrencyInfo.GetCurrencyInfo(id)
+		if info and info.name == item then return info.quantity end
 	end
 end
 
 
 local function GetQtyOwned(item)
 	local id = ns.ids[item]
-	if id then return GetItemCount(id, true) or 0 end
+	if id then return C_Item.GetItemCount(id, true) or 0 end
 
 	return GetCurencyCount(item) or 0
 end

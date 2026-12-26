@@ -188,7 +188,7 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	findItem = function(self, itemLink, search)
-		local itemName = (GetItemInfo(itemLink))
+		local itemName = (C_Item.GetItemInfo(itemLink))
 		return search_IsInText(search, itemName)
 	end
 }
@@ -204,7 +204,7 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	findItem = function(self, itemLink, search)
-		local name, link, quality, iLevel, reqLevel, type, subType, maxStack, equipSlot = GetItemInfo(itemLink)
+		local name, link, quality, iLevel, reqLevel, type, subType, maxStack, equipSlot = C_Item.GetItemInfo(itemLink)
 		if not name then
 			return false
 		end
@@ -239,7 +239,7 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	findItem = function(self, itemLink, op, search)
-		local name, link, quality = GetItemInfo(itemLink)
+		local name, link, quality = C_Item.GetItemInfo(itemLink)
 		if not name then
 			return false
 		end
@@ -261,7 +261,7 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	findItem = function(self, itemLink, op, search)
-		local name, link, quality, iLvl = GetItemInfo(itemLink)
+		local name, link, quality, iLvl = C_Item.GetItemInfo(itemLink)
 		if not iLvl then
 			return false
 		end
@@ -275,29 +275,26 @@ ItemSearch:RegisterTypedSearch{
 --[[ tooltip keyword search ]]--
 
 local tooltipCache = setmetatable({}, {__index = function(t, k) local v = {} t[k] = v return v end})
-local tooltipScanner = _G['LibItemSearchTooltipScanner'] or CreateFrame('GameTooltip', 'LibItemSearchTooltipScanner', UIParent, 'GameTooltipTemplate')
 
 local function link_FindSearchInTooltip(itemLink, search)
 	--look in the cache for the result
 	local itemID = itemLink:match('item:(%d+)')
+	if not itemID then
+		return false
+	end
+
 	local cachedResult = tooltipCache[search][itemID]
 	if cachedResult ~= nil then
 		return cachedResult
 	end
 
 	--no match?, pull in the resut from tooltip parsing
-	tooltipScanner:SetOwner(UIParent, 'ANCHOR_NONE')
-	tooltipScanner:SetHyperlink(itemLink)
+	local result = ns.FindInTooltip(itemLink, function(text) return search[text] end)
 
-	local result = false
-	if tooltipScanner:NumLines() > 1 and _G[tooltipScanner:GetName() .. 'TextLeft2']:GetText() == search then
-		result = true
-	elseif tooltipScanner:NumLines() > 2 and _G[tooltipScanner:GetName() .. 'TextLeft3']:GetText() == search then
-		result = true
+	--the tooltip is incomplete until the item has loaded, so don't remember it yet
+	if C_Item.GetItemInfo(itemLink) then
+		tooltipCache[search][itemID] = result
 	end
-	tooltipScanner:Hide()
-
-	tooltipCache[search][itemID] = result
 	return result
 end
 
@@ -313,11 +310,15 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	keywords = {
-		['boe'] = ITEM_BIND_ON_EQUIP,
-		['bop'] = ITEM_BIND_ON_PICKUP,
-		['bou'] = ITEM_BIND_ON_USE,
-		['quest'] = ITEM_BIND_QUEST,
-		['boa'] = ITEM_BIND_TO_ACCOUNT
+		['boe'] = {[ITEM_BIND_ON_EQUIP] = true},
+		['bop'] = {[ITEM_BIND_ON_PICKUP] = true},
+		['bou'] = {[ITEM_BIND_ON_USE] = true},
+		['quest'] = {[ITEM_BIND_QUEST] = true},
+		['boa'] = {
+			[ITEM_BIND_TO_ACCOUNT] = true,
+			[ITEM_BIND_TO_BNETACCOUNT] = true,
+			[ITEM_BIND_TO_ACCOUNT_UNTIL_EQUIP] = true
+		}
 	}
 }
 
@@ -329,39 +330,19 @@ ItemSearch:RegisterTypedSearch{
 	end,
 
 	findItem = function(self, itemLink, search)
-		--no match?, pull in the resut from tooltip parsing
-		tooltipScanner:SetOwner(UIParent, 'ANCHOR_NONE')
-		tooltipScanner:SetHyperlink(itemLink)
-
-		local i = 1
-		while i <= tooltipScanner:NumLines() do
-			local text =  _G[tooltipScanner:GetName() .. 'TextLeft' .. i]:GetText():lower()
-			if text and text:match(search) then
-				tooltipScanner:Hide()
-				return true
-			end
-			i = i + 1
-		end
-
-		tooltipScanner:Hide()
-		return false
+		return ns.FindInTooltip(itemLink, function(text) return text:lower():match(search) end)
 	end,
 }
 
 
 --[[ equipment set search ]]--
 
-local function IsWardrobeLoaded()
-	local name, title, notes, enabled, loadable, reason, security = GetAddOnInfo('Wardrobe')
-	return enabled
-end
-
 local function findEquipmentSetByName(search)
 	local startsWithSearch = '^' .. search
 	local partialMatch = nil
 
-	for i = 1, GetNumEquipmentSets() do
-		local setName = (GetEquipmentSetInfo(i))
+	for _, setID in ipairs(C_EquipmentSet.GetEquipmentSetIDs()) do
+		local setName = (C_EquipmentSet.GetEquipmentSetInfo(setID))
 		local lSetName = setName:lower()
 
 		if lSetName == search then
@@ -397,7 +378,8 @@ local function isItemInEquipmentSet(itemLink, setName)
 		return false
 	end
 
-	local itemIDs = GetEquipmentSetItemIDs(setName)
+	local setID = C_EquipmentSet.GetEquipmentSetID(setName)
+	local itemIDs = setID and C_EquipmentSet.GetItemIDs(setID)
 	if not itemIDs then
 		return false
 	end
@@ -415,7 +397,7 @@ end
 local function isItemInWardrobeSet(itemLink, setName)
 	if not Wardrobe then return false end
 
-	local itemName = (GetItemInfo(itemLink))
+	local itemName = (C_Item.GetItemInfo(itemLink))
 	for i, outfit in ipairs(Wardrobe.CurrentConfig.Outfit) do
 		if outfit.OutfitName == setName then
 			for j, item in pairs(outfit.Item) do
