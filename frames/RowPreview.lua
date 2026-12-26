@@ -14,7 +14,7 @@ local ITEMS = {
 		texture = "Interface\\Icons\\INV_Misc_Bag_08",
 	},
 	{
-		name = "Enchanted Greatsword of the Fallen Kings", quality = 3, price = 125075,
+		name = "Enchanted Greatsword of the Fallen Kings", quality = 3, price = 12345075,
 		texture = "Interface\\Icons\\INV_Sword_04",
 	},
 }

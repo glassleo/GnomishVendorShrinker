@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- The separator in large numbers, comma or space, is now a setting of its own instead of part of the money format.
+
 ## 1.0.0
 
 First release of this fork of Tekkub's Gnomish Vendor Shrinker, updated for WoW 12.1.7. The original addon's history is in `changelog.txt` in the repository.
