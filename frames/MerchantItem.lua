@@ -45,6 +45,9 @@ local function OnClick(self, button)
 	if IsAltKeyDown() and not hasaltcurrency then
 		self:BuyItem(true)
 
+	elseif ns.db.splitstack == "click" and button == "RightButton" and IsShiftKeyDown() then
+		ns.OpenSplitStack(self, id)
+
 	elseif IsModifiedClick() then
 		HandleModifiedItemClick(GetMerchantItemLink(id))
 
@@ -174,6 +177,15 @@ local function SetLayout(self, layout)
 	self.ItemName:SetMaxLines(layout.namelines)
 	self.ItemPrice:SetFont(layout.pricefont)
 	self.AltCurrency.font = layout.costfont
+
+	-- Without the arrow button, the price moves to the edge of the row
+	local hasbutton = ns.db.splitstack == "button"
+	self.popout:SetShown(hasbutton)
+	if hasbutton then
+		self.ItemPrice:SetPoint("RIGHT", self.popout, "LEFT", -2, 0)
+	else
+		self.ItemPrice:SetPoint("RIGHT", -4, 0)
+	end
 end
 
 
@@ -189,6 +201,7 @@ function ns.NewMerchantItemFrame(parent)
 	frame:SetScript("OnDragStart", OnDragStart)
 	frame:SetScript("OnEnter", OnEnter)
 	frame:SetScript("OnLeave", OnLeave)
+	frame:SetScript("OnHide", ns.CloseSplitStack)
 
 	frame.BuyItem = BuyItem
 	frame.SetAppearance = SetAppearance
@@ -213,7 +226,6 @@ function ns.NewMerchantItemFrame(parent)
 	frame.popout = popout
 
 	local ItemPrice = ns.NewPriceFrame(frame, "NumberFontNormal")
-	ItemPrice:SetPoint('RIGHT', popout, "LEFT", -2, 0)
 	frame.ItemPrice = ItemPrice
 
 	local AltCurrency = ns.NewAltCurrencyFrame(frame)

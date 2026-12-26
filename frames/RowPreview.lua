@@ -46,7 +46,6 @@ function ns.NewRowPreview(parent)
 		local row = ns.NewMerchantItemFrame(frame)
 		row:EnableMouse(false)
 		row.popout:EnableMouse(false)
-		row.popout:SetScript("OnHide", nil)
 		row.AltCurrency:Hide()
 
 		if i == 1 then

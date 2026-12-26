@@ -3,7 +3,7 @@ local myname, ns = ...
 
 
 ns.dbname = "GnomishVendorShrinkerDB"
-ns.dbdefaults = {rowsize = "medium", moneyformat = "coins"}
+ns.dbdefaults = {rowsize = "medium", moneyformat = "coins", splitstack = "button"}
 
 
 -- The money formats are shown as this price in the dropdown
@@ -86,6 +86,12 @@ function ns.RegisterOptions(onchange)
 			{"numbers", ns.GSC(SAMPLEPRICE)},
 			{"labels", ns.LabeledGSC(SAMPLEPRICE)},
 		},
+		OnChange
+	)
+	AddDropdown(
+		category, "GnomishVendorShrinker_SplitStack", "splitstack",
+		"Stack splitting", "How to choose the number of items to buy",
+		{{"button", "Arrow button"}, {"click", "Shift-right-click"}},
 		OnChange
 	)
 	UpdatePreview = AddRowPreview(category)
