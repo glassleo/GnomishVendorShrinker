@@ -4,6 +4,7 @@ local myname, ns = ...
 
 
 local RECIPE = C_Item.GetItemClassInfo(Enum.ItemClass.Recipe)
+local OPACITY = 0.3 -- of the highlights
 local GARRISON_ICONS = {[1001489] = true, [1001490] = true, [1001491] = true}
 
 
@@ -45,20 +46,20 @@ end
 
 
 -- Fades out a color from the options to the right
-local function NewGradient(hexcolor, alpha)
+local function NewGradient(hexcolor)
 	local r, g, b = CreateColorFromHexString(hexcolor):GetRGB()
 	local r2, g2, b2 = Saturate(r, g, b)
-	return {CreateColor(r, g, b, alpha), CreateColor(r2, g2, b2, 0)}
+	return {CreateColor(r, g, b, OPACITY), CreateColor(r2, g2, b2, 0)}
 end
 
 
 function ns.GetUnlearnedGradient()
-	return NewGradient(ns.db.unlearnedcolor, 1)
+	return NewGradient(ns.db.unlearnedcolor)
 end
 
 
 function ns.GetUnavailableGradient()
-	return NewGradient(ns.db.unavailablecolor, 0.3)
+	return NewGradient(ns.db.unavailablecolor)
 end
 
 

@@ -5,7 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
-	unlearnedcolor = "ff8080ff", unavailablecolor = "ffff0000",
+	unlearnedcolor = "ffc0ff60", unavailablecolor = "ffff0000",
 }
 
 
@@ -42,7 +42,7 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 end
 
 
--- The color is saved as a string like "ff8080ff", alpha first.  The color picker doesn't
+-- The color is saved as a string like "ffc0ff60", alpha first.  The color picker doesn't
 -- have opacity, so the alpha is not used.
 local function AddColor(category, variable, key, name, tooltip, onchange)
 	local setting = Settings.RegisterAddOnSetting(
