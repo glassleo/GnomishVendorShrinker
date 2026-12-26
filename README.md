@@ -25,7 +25,7 @@ Items you can't use are highlighted in red, or in a color you pick in the option
 You can find these under **Options > AddOns > Gnomish Vendor Shrinker**:
 
 - **Size:** small, medium or large rows.
-- **Money format:** coin icons, coins rounded up to the closest gold or silver, or one of two compact text formats.
+- **Money format:** coin icons, coins without the copper from 1 gold and the silver from 100 gold, or one of two compact text formats.
 - **Large numbers:** separate thousands with a comma or a space.
 - **Unavailable items:** the highlight color for items you can't use.
 - **Gray out learned items:** turn off the gray names and icons for items you already have.

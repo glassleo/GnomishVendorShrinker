@@ -39,10 +39,10 @@ local function LabeledGSC(cash)
 end
 
 
--- Rounds a price up to whole gold, or to whole silver if it's less than 1 gold
-local function RoundUp(cash)
-	local unit = cash >= 10000 and 10000 or cash >= 100 and 100 or 1
-	return math.ceil(cash / unit) * unit
+-- Leaves out copper from 1 gold and silver from 100 gold.  What is left isn't rounded.
+local function Shorten(cash)
+	local unit = cash >= 1000000 and 10000 or cash >= 10000 and 100 or 1
+	return cash - cash % unit
 end
 
 
@@ -50,7 +50,7 @@ end
 -- others with coins.
 local FORMATS = {
 	coins = {},
-	rounded = {round = true},
+	short = {short = true},
 	numbers = {text = function(cash) return ns.GSC(cash, nil, ns.BreakUpNumber) end},
 	labels = {text = LabeledGSC},
 }
@@ -60,7 +60,7 @@ local FORMATS = {
 -- colorblind mode)
 function ns.GetPriceText(price, formatname)
 	local format = FORMATS[formatname] or FORMATS.coins
-	if format.round then price = RoundUp(price) end
+	if format.short then price = Shorten(price) end
 	if format.text then return format.text(price) end
 
 	-- The first number is the only one that can be large
@@ -114,7 +114,7 @@ local function SetPrice(self, price)
 			self.text:SetText(ns.GetPriceText(price, ns.db.moneyformat))
 			width = self.text:GetStringWidth()
 		else
-			if format.round then price = RoundUp(price) end
+			if format.short then price = Shorten(price) end
 			width = SetCoins(self, price)
 		end
 	end
