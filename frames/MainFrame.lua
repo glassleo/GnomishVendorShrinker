@@ -81,7 +81,7 @@ function ns.NewMainFrame()
 	end
 	ApplyLayout()
 
-	function GVS:UpdateRowSize()
+	function GVS:ApplyOptions()
 		ApplyLayout()
 		if self:IsVisible() then Refresh() end
 	end

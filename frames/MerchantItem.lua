@@ -112,6 +112,13 @@ local function BuyItem(self, fullstack)
 end
 
 
+local function FormatPrice(price)
+	if price <= 0 then return "" end
+	if ns.db.moneyformat == "numbers" then return ns.GSC(price) end
+	return GetMoneyString(price, true)
+end
+
+
 local function SetValue(self, i)
 	self:SetID(i)
 	self:Show()
@@ -147,16 +154,13 @@ local function SetValue(self, i)
 	if extendedCost then
 		self.link, self.texture, self.extendedCost = link, itemTexture, true
 	end
+	self.ItemPrice:SetText(FormatPrice(itemPrice))
 	if itemPrice > 0 then
-		self.ItemPrice:SetText(ns.GSC(itemPrice))
 		self.Price = itemPrice
 	end
 	if extendedCost and (itemPrice <= 0) then
-		self.ItemPrice:SetText("")
 		self.Price = 0
-	elseif extendedCost and (itemPrice > 0) then
-		self.ItemPrice:SetText(ns.GSC(itemPrice))
-	else
+	elseif not extendedCost then
 		self.extendedCost = nil
 	end
 end
