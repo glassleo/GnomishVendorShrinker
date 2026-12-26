@@ -112,7 +112,8 @@ local function BuyItem(self, fullstack)
 end
 
 
-local function FormatPrice(price)
+-- Also used by the preview in the options panel
+function ns.FormatPrice(price)
 	if price <= 0 then return "" end
 	if ns.db.moneyformat == "numbers" then return ns.GSC(price) end
 	return GetMoneyString(price, true)
@@ -154,7 +155,7 @@ local function SetValue(self, i)
 	if extendedCost then
 		self.link, self.texture, self.extendedCost = link, itemTexture, true
 	end
-	self.ItemPrice:SetText(FormatPrice(itemPrice))
+	self.ItemPrice:SetText(ns.FormatPrice(itemPrice))
 	if itemPrice > 0 then
 		self.Price = itemPrice
 	end

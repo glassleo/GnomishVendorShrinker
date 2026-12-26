@@ -23,6 +23,29 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 end
 
 
+-- Adds a row that shows a sample price in the chosen format
+--
+-- Returns a function that updates the sample
+local SAMPLEPRICE = 12345678
+local function AddPricePreview(category)
+	local text
+	local function Update()
+		if text then text:SetText(ns.FormatPrice(SAMPLEPRICE)) end
+	end
+
+	local initializer = Settings.CreateElementInitializer(
+		"GnomishVendorShrinkerPricePreviewTemplate", {name = "Preview"}
+	)
+	function initializer:InitFrame(frame)
+		text = frame.Price
+		Update()
+	end
+	Settings.RegisterInitializer(category, initializer)
+
+	return Update
+end
+
+
 -- `onchange` is called after the player changes any option
 function ns.RegisterOptions(onchange)
 	local category = Settings.RegisterVerticalLayoutCategory("Gnomish Vendor Shrinker")
@@ -33,12 +56,18 @@ function ns.RegisterOptions(onchange)
 		{{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}},
 		onchange
 	)
+
+	local UpdatePreview
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money display", "How gold, silver and copper prices are shown",
-		{{"coins", "Coin icons"}, {"numbers", "Colored numbers"}},
-		onchange
+		{{"coins", "Blizzard"}, {"numbers", "Numbers only"}},
+		function()
+			onchange()
+			UpdatePreview()
+		end
 	)
+	UpdatePreview = AddPricePreview(category)
 
 	Settings.RegisterAddOnCategory(category)
 end

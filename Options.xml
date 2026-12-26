@@ -1,0 +1,20 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- A row in the options panel, laid out like Blizzard's own setting rows -->
+	<Frame name="GnomishVendorShrinkerPricePreviewTemplate" virtual="true">
+		<Size x="280" y="26"/>
+		<Layers>
+			<Layer level="OVERLAY">
+				<FontString parentKey="Label" inherits="GameFontNormalSmall" text="Preview" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="LEFT" x="52" y="3"/>
+					</Anchors>
+				</FontString>
+				<FontString parentKey="Price" inherits="NumberFontNormal" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="LEFT" relativePoint="CENTER" x="-40" y="3"/>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+	</Frame>
+</Ui>
