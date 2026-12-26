@@ -80,7 +80,7 @@ function ns.RegisterOptions(onchange)
 
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
-		"Money display", "How gold, silver and copper prices are shown",
+		"Money format", "How gold, silver and copper prices are shown",
 		{{"coins", GetMoneyString(SAMPLEPRICE, true)}, {"numbers", ns.GSC(SAMPLEPRICE)}},
 		OnChange
 	)
