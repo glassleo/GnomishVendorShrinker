@@ -28,7 +28,7 @@ local ITEMS = {
 
 local function GetGradient(item)
 	if not item.isUsable then return ns.unusablegradient end
-	if item.isUnlearned then return ns.unlearnedgradients[item.quality] end
+	if item.isUnlearned then return ns.unlearnedgradient end
 end
 
 

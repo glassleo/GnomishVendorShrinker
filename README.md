@@ -18,7 +18,7 @@ Releases can be downloaded from:
 - **Shift-right-click**, or click the arrow button next to the price, to choose how many to buy.
 - **Ctrl-click** and **shift-click** work as usual, to preview an item or link it in chat.
 
-Recipes, toys and heirlooms you don't have yet are highlighted in the color of their quality, and items you can't use are highlighted in red.
+Recipes, mounts, pets, toys, cosmetics and heirlooms you don't have yet are highlighted in blue, and items you can't use are highlighted in red.
 
 ## Options
 

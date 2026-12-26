@@ -2,6 +2,7 @@
 
 ## 1.1.0
 
+- Mounts, pets and cosmetics you don't have yet are now highlighted, like recipes, toys and heirlooms already were. The highlight is always blue, instead of the color of the item's quality.
 - The separator in large numbers, comma or space, is now a setting of its own instead of part of the money format.
 - The preview in the options also shows an unlearned recipe that costs Timewarped Badges.
 - Other currencies use the same font size as money.
