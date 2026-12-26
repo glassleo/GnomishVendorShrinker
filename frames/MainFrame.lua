@@ -29,43 +29,36 @@ function ns.NewMainFrame()
 		rows[i] = row
 	end
 
-	local scrollbar = ns.NewScrollBar(GVS, 0, 5)
+	local scrollbar
 	local function Refresh()
-		local offset = scrollbar:GetValue()
 		local searchstring = search:GetText()
-		local n = GetMerchantNumItems()
-		local row, n_searchmatch = 1, 0
-		for i=1,n do
-			local link = GetMerchantItemLink(i)
-			if ItemSearch:Find(link, searchstring) then
-				if n_searchmatch >= offset and n_searchmatch < offset + NUMROWS then
-					rows[row]:SetValue(i)
-					row = row + 1
-				end
-				n_searchmatch = n_searchmatch + 1
+		local matches = {}
+		for i=1,GetMerchantNumItems() do
+			if ItemSearch:Find(GetMerchantItemLink(i), searchstring) then
+				table.insert(matches, i)
 			end
 		end
-		scrollbar:SetMinMaxValues(0, math.max(0, n_searchmatch - NUMROWS))
-		for i=row,NUMROWS do rows[i]:Hide() end
-	end
-	scrollbar:SetScript("OnValueChanged", Refresh)
 
+		scrollbar:SetRows(#matches, NUMROWS)
+		for i,row in ipairs(rows) do
+			local index = matches[scrollbar.offset + i]
+			if index then row:SetValue(index) else row:Hide() end
+		end
+	end
+
+	scrollbar = ns.NewScrollBar(GVS, 5, Refresh)
+	scrollbar:SetPoint("TOPRIGHT", -5, -2)
+	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
 
 	search:SetScript("OnTextChanged", Refresh)
 
 	GVS:EnableMouseWheel(true)
 	GVS:SetScript("OnMouseWheel", function(self, value)
-		if value > 0 then
-			scrollbar:Decrement()
-		else
-			scrollbar:Increment()
-		end
+		scrollbar:OnMouseWheel(value)
 	end)
 	GVS:SetScript("OnEvent", Refresh)
 	GVS:SetScript("OnShow", function(self)
-		local max = math.max(0, GetMerchantNumItems() - NUMROWS)
-		scrollbar:SetMinMaxValues(0, max)
-		scrollbar:SetValue(0)
+		scrollbar:ScrollToBegin()
 		Refresh()
 
 		GVS:RegisterEvent("BAG_UPDATE")

@@ -19,8 +19,8 @@ local function HasAllCommonBarterItems(index)
 	for i=1,MAX_ITEM_COST do
 		local _, _, link = GetMerchantItemCostItem(index, i)
 		if link then
-			local _, _, quality = GetItemInfo(link)
-			if quality >= LE_ITEM_QUALITY_UNCOMMON then return false end
+			local _, _, quality = C_Item.GetItemInfo(link)
+			if not quality or quality >= Enum.ItemQuality.Uncommon then return false end
 		end
 	end
 	return true
@@ -75,7 +75,7 @@ end
 local function OnEnter(self)
 	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 	GameTooltip:SetMerchantItem(self:GetID())
-	GameTooltip_ShowCompareItem()
+	GameTooltip_ShowCompareItem(GameTooltip)
 	MerchantFrame.itemHover = self:GetID()
 	if IsModifiedClick("DRESSUP") then ShowInspectCursor() else ResetCursor() end
 end
@@ -89,7 +89,7 @@ end
 
 
 function ns.Purchase(id, quantity)
-	local _, _, _, _, available = GetMerchantItemInfo(id)
+	local _, _, _, _, available = ns.GetMerchantItemInfo(id)
 	local max = GetMerchantItemMaxStack(id)
 
 	if available > 0 and available < quantity then quantity = available end
@@ -107,8 +107,8 @@ local function BuyItem(self, fullstack)
 	local link = GetMerchantItemLink(id)
 	if not link then return end
 
-	local _, _, _, vendorStackSize = GetMerchantItemInfo(id)
-	local _, _, _, _, _, _, _, itemStackSize = GetItemInfo(link)
+	local _, _, _, vendorStackSize = ns.GetMerchantItemInfo(id)
+	local _, _, _, _, _, _, _, itemStackSize = C_Item.GetItemInfo(link)
 	ns.Purchase(id, fullstack and itemStackSize or vendorStackSize or 1)
 end
 
@@ -117,11 +117,11 @@ local function SetValue(self, i)
 	self:SetID(i)
 	self:Show()
 
-	local name, itemTexture, itemPrice, itemStackCount, numAvailable, isUsable, extendedCost = GetMerchantItemInfo(i)
+	local name, itemTexture, itemPrice, itemStackCount, numAvailable, isUsable, extendedCost = ns.GetMerchantItemInfo(i)
 	local link = GetMerchantItemLink(i)
 
 	local gradient, shown = ns.GetRowGradient(i)
-	self.backdrop:SetGradientAlpha("HORIZONTAL", unpack(gradient))
+	self.backdrop:SetGradient("HORIZONTAL", unpack(gradient))
 	self.backdrop:SetShown(shown)
 
 	self.icon:SetTexture(itemTexture)
@@ -136,6 +136,10 @@ local function SetValue(self, i)
 	self.ItemName:SetText(text)
 
 	self.AltCurrency:SetValue(i)
+
+	-- Read by MerchantFrame_ConfirmExtendedItemCost
+	self.name, self.price = name, itemPrice
+	self.showNonrefundablePrompt = not C_MerchantFrame.IsMerchantItemRefundable(i)
 
 	if extendedCost then
 		self.link, self.texture, self.extendedCost = link, itemTexture, true

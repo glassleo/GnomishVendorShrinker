@@ -3,8 +3,8 @@ local myname, ns = ...
 
 
 
-local RECIPE = GetItemClassInfo(LE_ITEM_CLASS_RECIPE)
-local MISC = GetItemClassInfo(LE_ITEM_CLASS_MISCELLANEOUS)
+local RECIPE = C_Item.GetItemClassInfo(Enum.ItemClass.Recipe)
+local MISC = C_Item.GetItemClassInfo(Enum.ItemClass.Miscellaneous)
 local GARRISON_ICONS = {[1001489] = true, [1001490] = true, [1001491] = true}
 
 
@@ -13,27 +13,27 @@ local function Knowable(link)
 	if not id then return false end
 	if C_Heirloom.IsItemHeirloom(id) then return true end
 
-	local _, _, _, _, _, class, _, _, _, texture = GetItemInfo(link)
+	local _, _, _, _, _, class, _, _, _, texture = C_Item.GetItemInfo(link)
 	if class == MISC and select(2, C_ToyBox.GetToyInfo(id)) then return true end
 	if class == RECIPE or GARRISON_ICONS[texture] then return true end
 end
 
 
 local function RecipeNeedsRank(link)
-	local _, _, _, _, _, class = GetItemInfo(link)
+	local _, _, _, _, _, class = C_Item.GetItemInfo(link)
 	if class ~= RECIPE then return end
 	return ns.unmet_requirements[link]
 end
 
 
-local DEFAULT_GRAD = {0,1,0,0.75, 0,1,0,0} -- green
+local DEFAULT_GRAD = {CreateColor(0, 1, 0, 0.75), CreateColor(0, 1, 0, 0)} -- green
 local GRADS = {
-	red = {1,0,0,0.75, 1,0,0,0},
-	[1] = {1,1,1,0.75, 1,1,1,0}, -- white
+	red = {CreateColor(1, 0, 0, 0.75), CreateColor(1, 0, 0, 0)},
+	[1] = {CreateColor(1, 1, 1, 0.75), CreateColor(1, 1, 1, 0)}, -- white
 	[2] = DEFAULT_GRAD, -- green
-	[3] = {0.5,0.5,1,1, 0,0,1,0}, -- blue
-	[4] = {1,0,1,0.75, 1,0,1,0}, -- purple
-	[7] = {1,.75,.5,0.75, 1,.75,.5,0}, -- heirloom
+	[3] = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)}, -- blue
+	[4] = {CreateColor(1, 0, 1, 0.75), CreateColor(1, 0, 1, 0)}, -- purple
+	[7] = {CreateColor(1, .75, .5, 0.75), CreateColor(1, .75, .5, 0)}, -- heirloom
 }
 GRADS = setmetatable(GRADS, {
 	__index = function(t,i)
@@ -47,7 +47,7 @@ function ns.GetRowGradient(index)
 	local gradient = DEFAULT_GRAD
 	local shown = false
 
-	local _, _, _, _, _, isUsable = GetMerchantItemInfo(index)
+	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
 	if not isUsable then
 		gradient = GRADS.red
 		shown = true
@@ -61,8 +61,8 @@ function ns.GetRowGradient(index)
 	elseif RecipeNeedsRank(link) then
 		return GRADS.red, true
 	else
-		local _, _, quality = GetItemInfo(link)
-		return GRADS[quality], true
+		local _, _, quality = C_Item.GetItemInfo(link)
+		return quality and GRADS[quality] or DEFAULT_GRAD, true
 	end
 end
 
@@ -70,7 +70,7 @@ end
 local QUALITY_COLORS = setmetatable({}, {
 	__index = function(t,i)
 		-- GetItemQualityColor only takes numbers, so fall back to white
-		local _, _, _, hex = GetItemQualityColor(tonumber(i) or 1)
+		local _, _, _, hex = C_Item.GetItemQualityColor(tonumber(i) or 1)
 		t[i] = "|c".. hex
 		return "|c".. hex
 	end
@@ -84,13 +84,13 @@ function ns.GetRowTextColor(index)
 	-- Grey out if already known
 	if Knowable(link) and ns.knowns[link] then return QUALITY_COLORS[0] end
 
-	local _, _, quality = GetItemInfo(link)
+	local _, _, quality = C_Item.GetItemInfo(link)
 	return QUALITY_COLORS[quality or 1]
 end
 
 
 function ns.GetRowVertexColor(index)
-	local _, _, _, _, _, isUsable = GetMerchantItemInfo(index)
+	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
 	if isUsable then return 1.0, 1.0, 1.0
 	else             return 0.9, 0.0, 0.0
 	end

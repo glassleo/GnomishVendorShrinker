@@ -7,11 +7,13 @@ local function HasHeirloom(id)
 end
 
 
+local function IsKnownText(text)
+	return text == ITEM_SPELL_KNOWN
+end
+
+
 local function IsKnown(link)
-	ns.scantip:SetHyperlink(link)
-	for i=1,ns.scantip:NumLines() do
-		if ns.scantip.L[i] == ITEM_SPELL_KNOWN then return true end
-	end
+	return ns.FindInTooltip(link, IsKnownText)
 end
 
 
@@ -30,11 +32,13 @@ ns.knowns = setmetatable({}, {
 
 -- "Requires Previous Rank"
 local PREV_RANK = TOOLTIP_SUPERCEDING_SPELL_NOT_KNOWN
+local function IsPrevRankText(text)
+	return text == PREV_RANK
+end
+
+
 local function NeedsRank(link)
-	ns.scantip:SetHyperlink(link)
-	for i=1,ns.scantip:NumLines() do
-		if ns.scantip.L[i] == PREV_RANK then return true end
-	end
+	return ns.FindInTooltip(link, IsPrevRankText)
 end
 
 
