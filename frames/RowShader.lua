@@ -53,8 +53,9 @@ local function NewGradient(hexcolor)
 end
 
 
+-- Returns nil if this highlight is turned off
 function ns.GetUnlearnedGradient()
-	return NewGradient(ns.db.unlearnedcolor)
+	return ns.db.showunlearned and NewGradient(ns.db.unlearnedcolor) or nil
 end
 
 
@@ -66,18 +67,16 @@ end
 -- Returns nil if the row should have no background
 function ns.GetRowGradient(index)
 	local link = GetMerchantItemLink(index)
-	if not (link and Knowable(link)) then
-		local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
-		return not isUsable and ns.GetUnavailableGradient() or nil
+	if link and Knowable(link) then
+		if ns.knowns[link] then return nil end
+		if RecipeNeedsRank(link) then return ns.GetUnavailableGradient() end
+
+		local gradient = ns.GetUnlearnedGradient()
+		if gradient then return gradient end
 	end
 
-	if ns.knowns[link] then
-		return nil
-	elseif RecipeNeedsRank(link) then
-		return ns.GetUnavailableGradient()
-	else
-		return ns.GetUnlearnedGradient()
-	end
+	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
+	return not isUsable and ns.GetUnavailableGradient() or nil
 end
 
 

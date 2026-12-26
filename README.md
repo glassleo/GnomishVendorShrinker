@@ -27,6 +27,7 @@ You can find these under **Options > AddOns > Gnomish Vendor Shrinker**:
 - **Size:** small, medium or large rows.
 - **Money format:** coin icons, coins rounded up to the closest gold or silver, or one of two compact text formats.
 - **Large numbers:** separate thousands with a comma or a space.
+- **Highlight unlearned items:** turns that highlight on or off.
 - **Unlearned items** and **Unavailable items:** the highlight colors.
 - **Stack splitting:** use the arrow button, shift-right-click, or both.
 

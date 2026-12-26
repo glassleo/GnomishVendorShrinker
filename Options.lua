@@ -5,7 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
-	unlearnedcolor = "ffc0ff60", unavailablecolor = "ffff0000",
+	showunlearned = true, unlearnedcolor = "ffc0ff60", unavailablecolor = "ffff0000",
 }
 
 
@@ -42,6 +42,19 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 end
 
 
+-- Returns the checkbox, so that other options can be placed under it
+local function AddCheckbox(category, variable, key, name, tooltip, onchange)
+	local setting = Settings.RegisterAddOnSetting(
+		category, variable, key, ns.db,
+		Settings.VarType.Boolean, name, ns.dbdefaults[key]
+	)
+	setting:SetValueChangedCallback(onchange)
+	return Settings.CreateCheckbox(category, setting, tooltip)
+end
+
+
+-- Returns the color option.
+--
 -- The color is saved as a string like "ffc0ff60", alpha first.  The color picker doesn't
 -- have opacity, so the alpha is not used.
 local function AddColor(category, variable, key, name, tooltip, onchange)
@@ -50,7 +63,7 @@ local function AddColor(category, variable, key, name, tooltip, onchange)
 		Settings.VarType.String, name, ns.dbdefaults[key]
 	)
 	setting:SetValueChangedCallback(onchange)
-	Settings.CreateColorSwatch(category, setting, tooltip)
+	return Settings.CreateColorSwatch(category, setting, tooltip)
 end
 
 
@@ -128,11 +141,19 @@ function ns.RegisterOptions(onchange)
 		separatorchoices,
 		OnChange
 	)
-	AddColor(
-		category, "GnomishVendorShrinker_UnlearnedColor", "unlearnedcolor",
-		"Unlearned items", "The highlight for recipes, mounts, pets, toys, cosmetics and heirlooms you don't have yet",
+
+	local showunlearned = AddCheckbox(
+		category, "GnomishVendorShrinker_ShowUnlearned", "showunlearned",
+		"Highlight unlearned items", "Highlight recipes, mounts, pets, toys, cosmetics and heirlooms you don't have yet",
 		OnChange
 	)
+	local unlearnedcolor = AddColor(
+		category, "GnomishVendorShrinker_UnlearnedColor", "unlearnedcolor",
+		"Unlearned items", "The color of the highlight for unlearned items",
+		OnChange
+	)
+	unlearnedcolor:SetParentInitializer(showunlearned, function() return ns.db.showunlearned end)
+
 	AddColor(
 		category, "GnomishVendorShrinker_UnavailableColor", "unavailablecolor",
 		"Unavailable items", "The highlight for items you can't use",
