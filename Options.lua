@@ -5,7 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
-	unavailablecolor = "ffff0000", knownopacity = 0.35,
+	unavailablecolor = "ffff0000", knownopacity = 0.5,
 }
 
 
