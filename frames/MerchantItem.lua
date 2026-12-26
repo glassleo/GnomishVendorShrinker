@@ -158,9 +158,12 @@ local function SetValue(self, i)
 end
 
 
-local function SetSizes(self, height, iconsize)
-	self:SetHeight(height)
-	self.iconframe:SetSize(iconsize, iconsize)
+local function SetLayout(self, layout)
+	self:SetHeight(layout.height)
+	self.iconframe:SetSize(layout.icon, layout.icon)
+	self.ItemName:SetFontObject(layout.namefont)
+	self.ItemPrice:SetFontObject(layout.pricefont)
+	self.AltCurrency.font = layout.costfont
 end
 
 
@@ -179,7 +182,7 @@ function ns.NewMerchantItemFrame(parent)
 
 	frame.BuyItem = BuyItem
 	frame.SetValue = SetValue
-	frame.SetSizes = SetSizes
+	frame.SetLayout = SetLayout
 
 	local backdrop = frame:CreateTexture(nil, "BACKGROUND")
 	backdrop:SetAllPoints()

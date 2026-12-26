@@ -8,8 +8,18 @@ ns.LibItemSearch = nil
 
 -- The rows always fill the same height, so larger rows means fewer of them
 local LAYOUTS = {
-	small = {rows = 14, height = 21, icon = 17, step = 5},
-	large = {rows = 7, height = 42, icon = 34, step = 3},
+	small = {
+		rows = 14, height = 21, icon = 17, step = 5,
+		namefont = "GameFontNormalSmall",
+		pricefont = "NumberFontNormal",
+		costfont = "NumberFontNormalSmall",
+	},
+	large = {
+		rows = 7, height = 42, icon = 34, step = 3,
+		namefont = "GameFontNormal",
+		pricefont = "NumberFontNormalLarge",
+		costfont = "NumberFontNormal",
+	},
 }
 local MAXROWS = LAYOUTS.small.rows
 
@@ -59,13 +69,13 @@ function ns.NewMainFrame()
 	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
 
 	local function ApplyLayout()
-		layout = LAYOUTS[ns.db.iconsize] or LAYOUTS.small
+		layout = LAYOUTS[ns.db.rowsize] or LAYOUTS.small
 		scrollbar.step = layout.step
-		for _,row in ipairs(rows) do row:SetSizes(layout.height, layout.icon) end
+		for _,row in ipairs(rows) do row:SetLayout(layout) end
 	end
 	ApplyLayout()
 
-	function GVS:UpdateIconSize()
+	function GVS:UpdateRowSize()
 		ApplyLayout()
 		if self:IsVisible() then Refresh() end
 	end

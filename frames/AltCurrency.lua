@@ -25,7 +25,7 @@ local function SetValue(self, i)
 	self:SetShown(num > 0)
 
 	if num > 0 then
-		for j=1,num do items[j]:SetValue(i, j) end
+		for j=1,num do items[j]:SetValue(i, j, self.font) end
 		self:SizeToFit()
 	else
 		self:SetWidth(0)

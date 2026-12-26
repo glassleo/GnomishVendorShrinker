@@ -47,11 +47,12 @@ local function GetTextColor(price, link)
 end
 
 
-local function SetValue(self, i, j)
+local function SetValue(self, i, j, font)
 	indexes[self], ids[self] = i, j
 
 	local texture, price, link, name = GetMerchantItemCostItem(i, j)
 	icons[self]:SetTexture(texture)
+	texts[self]:SetFontObject(font)
 	texts[self]:SetText(GetTextColor(price, (link or name)).. price)
 
 	self:Show()

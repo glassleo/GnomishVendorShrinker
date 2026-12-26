@@ -3,16 +3,16 @@ local myname, ns = ...
 
 
 ns.dbname = "GnomishVendorShrinkerDB"
-ns.dbdefaults = {iconsize = "small"}
+ns.dbdefaults = {rowsize = "small"}
 
 
--- `onchange` is called after the player picks a different icon size
+-- `onchange` is called after the player picks a different row size
 function ns.RegisterOptions(onchange)
 	local category = Settings.RegisterVerticalLayoutCategory("Gnomish Vendor Shrinker")
 
 	local setting = Settings.RegisterAddOnSetting(
-		category, "GnomishVendorShrinker_IconSize", "iconsize", ns.db,
-		Settings.VarType.String, "Icon size", ns.dbdefaults.iconsize
+		category, "GnomishVendorShrinker_RowSize", "rowsize", ns.db,
+		Settings.VarType.String, "Row size", ns.dbdefaults.rowsize
 	)
 	setting:SetValueChangedCallback(onchange)
 
@@ -22,7 +22,7 @@ function ns.RegisterOptions(onchange)
 		container:Add("large", "Large")
 		return container:GetData()
 	end
-	Settings.CreateDropdown(category, setting, GetOptions, "The size of the item icons in the vendor list")
+	Settings.CreateDropdown(category, setting, GetOptions, "The size of the rows in the vendor list")
 
 	Settings.RegisterAddOnCategory(category)
 end
