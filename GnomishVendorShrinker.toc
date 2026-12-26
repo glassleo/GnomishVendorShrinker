@@ -3,9 +3,20 @@
 ## Title: GnomishVendorShrinker
 ## Notes: Compact scrolling vendor frame
 ## Author: Tekkub Stoutwrithe
-## X-Category: Misc
 ## SavedVariables: GnomishVendorShrinkerDB
-## X-Icon: Interface\Icons\INV_Misc_Toy_07
+## IconTexture: 4548849
+
+## Category: Inventory
+## Category-deDE: Inventar
+## Category-esES: Inventario
+## Category-esMX: Inventario
+## Category-frFR: Inventaire
+## Category-itIT: Inventario
+## Category-koKR: 소지품
+## Category-ptBR: Inventário
+## Category-ruRU: Инвентарь
+## Category-zhCN: 物品栏
+## Category-zhTW: 物品欄
 
 ## LoadManagers: AddonLoader
 ## X-LoadOn-Merchant: true
