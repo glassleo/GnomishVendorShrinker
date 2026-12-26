@@ -19,6 +19,7 @@ function ns.RegisterOptions(onchange)
 	local function GetOptions()
 		local container = Settings.CreateControlTextContainer()
 		container:Add("small", "Small")
+		container:Add("medium", "Medium")
 		container:Add("large", "Large")
 		return container:GetData()
 	end

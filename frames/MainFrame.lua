@@ -14,6 +14,12 @@ local LAYOUTS = {
 		pricefont = "NumberFontNormal",
 		costfont = "NumberFontNormalSmall",
 	},
+	medium = {
+		rows = 10, height = 29.4, icon = 24, step = 4,
+		namefont = "GameFontNormalSmall2", namelines = 2,
+		pricefont = "NumberFontNormal",
+		costfont = "NumberFontNormalSmall",
+	},
 	large = {
 		rows = 7, height = 42, icon = 34, step = 3,
 		namefont = "GameFontNormal", namelines = 3,
