@@ -4,6 +4,7 @@
 ## Notes: Compact scrolling vendor frame
 ## Author: Tekkub Stoutwrithe
 ## X-Category: Misc
+## SavedVariables: GnomishVendorShrinkerDB
 ## X-Icon: Interface\Icons\INV_Misc_Toy_07
 
 ## LoadManagers: AddonLoader
@@ -29,5 +30,6 @@ frames\QtyPopout.lua
 frames\RowShader.lua
 frames\SearchField.lua
 
+Options.lua
 Init.lua
 KnownScanner.lua

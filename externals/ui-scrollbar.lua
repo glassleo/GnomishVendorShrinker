@@ -34,13 +34,13 @@ end
 -- Creates a scrollbar that moves in whole rows, using Blizzard's slim style.
 -- It hides itself when there is nothing to scroll.
 --
---     step - how many rows the arrows and mouse wheel move
--- callback - called when the user scrolls to a different row, read the new
---            position from `scrollbar.offset`
-function ns.NewScrollBar(parent, step, callback)
+-- Set `scrollbar.step` to the number of rows the arrows and mouse wheel move.
+-- `callback` is called when the user scrolls to a different row, read the new
+-- position from `scrollbar.offset`
+function ns.NewScrollBar(parent, callback)
 	local f = CreateFrame("EventFrame", nil, parent, "MinimalScrollBar")
 
-	f.step, f.callback = step, callback
+	f.step, f.callback = 1, callback
 	f.offset, f.maxoffset = 0, 0
 	f.wheelPanScalar = 1 -- Blizzard's default moves two steps per wheel click
 	f.SetRows = SetRows

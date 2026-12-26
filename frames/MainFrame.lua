@@ -6,7 +6,12 @@ local ItemSearch = ns.LibItemSearch
 ns.LibItemSearch = nil
 
 
-local NUMROWS = 14
+-- The rows always fill the same height, so larger rows means fewer of them
+local LAYOUTS = {
+	small = {rows = 14, height = 21, icon = 17, step = 5},
+	large = {rows = 7, height = 42, icon = 34, step = 3},
+}
+local MAXROWS = LAYOUTS.small.rows
 
 
 function ns.NewMainFrame()
@@ -15,7 +20,7 @@ function ns.NewMainFrame()
 	local search = ns.NewSearchField(GVS)
 
 	local rows = {}
-	for i=1,NUMROWS do
+	for i=1,MAXROWS do
 		local row = ns.NewMerchantItemFrame(GVS)
 
 		if i == 1 then
@@ -28,7 +33,7 @@ function ns.NewMainFrame()
 		rows[i] = row
 	end
 
-	local scrollbar
+	local layout, scrollbar
 	local function Refresh()
 		local searchstring = search:GetText()
 		local matches = {}
@@ -38,20 +43,32 @@ function ns.NewMainFrame()
 			end
 		end
 
-		scrollbar:SetRows(#matches, NUMROWS)
+		scrollbar:SetRows(#matches, layout.rows)
 
 		-- The other rows are anchored to the first, so they all follow its width
 		rows[1]:SetPoint("RIGHT", scrollbar:IsShown() and -19 or 0, 0)
 
 		for i,row in ipairs(rows) do
-			local index = matches[scrollbar.offset + i]
+			local index = i <= layout.rows and matches[scrollbar.offset + i]
 			if index then row:SetValue(index) else row:Hide() end
 		end
 	end
 
-	scrollbar = ns.NewScrollBar(GVS, 5, Refresh)
+	scrollbar = ns.NewScrollBar(GVS, Refresh)
 	scrollbar:SetPoint("TOPRIGHT", -5, -2)
 	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
+
+	local function ApplyLayout()
+		layout = LAYOUTS[ns.db.iconsize] or LAYOUTS.small
+		scrollbar.step = layout.step
+		for _,row in ipairs(rows) do row:SetSizes(layout.height, layout.icon) end
+	end
+	ApplyLayout()
+
+	function GVS:UpdateIconSize()
+		ApplyLayout()
+		if self:IsVisible() then Refresh() end
+	end
 
 	search:SetScript("OnTextChanged", Refresh)
 

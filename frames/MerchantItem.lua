@@ -3,8 +3,7 @@ local myname, ns = ...
 
 
 local GAP = 4
-local HEIGHT = 21
-local ICONSIZE = 17
+local POPOUTHEIGHT = 21
 
 
 local function PriceIsAltCurrency(index)
@@ -159,9 +158,14 @@ local function SetValue(self, i)
 end
 
 
+local function SetSizes(self, height, iconsize)
+	self:SetHeight(height)
+	self.iconframe:SetSize(iconsize, iconsize)
+end
+
+
 function ns.NewMerchantItemFrame(parent)
 	local frame = CreateFrame("Button", nil, parent)
-	frame:SetHeight(HEIGHT)
 
 	frame:SetHighlightTexture("Interface\\HelpFrame\\HelpFrameButton-Highlight")
 	frame:GetHighlightTexture():SetTexCoord(0, 1, 0, 0.578125)
@@ -175,6 +179,7 @@ function ns.NewMerchantItemFrame(parent)
 
 	frame.BuyItem = BuyItem
 	frame.SetValue = SetValue
+	frame.SetSizes = SetSizes
 
 	local backdrop = frame:CreateTexture(nil, "BACKGROUND")
 	backdrop:SetAllPoints()
@@ -182,16 +187,15 @@ function ns.NewMerchantItemFrame(parent)
 	frame.backdrop = backdrop
 
 	local icon = CreateFrame('Frame', nil, frame)
-	icon:SetHeight(ICONSIZE)
-	icon:SetWidth(ICONSIZE)
 	icon:SetPoint('LEFT', 2, 0)
+	frame.iconframe = icon
 
 	frame.icon = icon:CreateTexture(nil, "BORDER")
 	frame.icon:SetAllPoints()
 
 	local popout = ns.NewQtyPopoutFrame(frame)
 	popout:SetPoint("RIGHT")
-	popout:SetSize(HEIGHT/2, HEIGHT)
+	popout:SetSize(POPOUTHEIGHT/2, POPOUTHEIGHT)
 	frame.popout = popout
 
 	local ItemPrice = frame:CreateFontString(nil, nil, "NumberFontNormal")
