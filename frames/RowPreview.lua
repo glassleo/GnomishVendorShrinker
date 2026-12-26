@@ -19,9 +19,9 @@ local ITEMS = {
 		texture = "Interface\\Icons\\INV_Sword_04",
 	},
 	{
-		name = "Recipe: Spiced Murloc Stew", quality = 3, price = 0, isUsable = true,
-		texture = "Interface\\Icons\\INV_Scroll_03",
-		isUnlearned = true, currency = TIMEWARPED_BADGE, amount = 100,
+		name = "Timely Buzzbee", quality = 4, price = 0, isUsable = true,
+		id = 232624, -- a mount, its icon comes from the game
+		isUnlearned = true, currency = TIMEWARPED_BADGE, amount = 5000,
 	},
 }
 
@@ -43,7 +43,8 @@ local function Update(self)
 			row.AltCurrency:SetSampleCost(info and info.iconFileID, item.amount)
 		end
 		row:SetAppearance(
-			item.texture, ns.qualitycolors[item.quality].. item.name, item.price,
+			item.texture or C_Item.GetItemIconByID(item.id),
+			ns.qualitycolors[item.quality].. item.name, item.price,
 			item.isUsable, GetGradient(item)
 		)
 	end
@@ -51,7 +52,7 @@ local function Update(self)
 end
 
 
--- Rows like the ones in the vendor window, but with made up items and no clicking
+-- Rows like the ones in the vendor window, but with sample items and no clicking
 function ns.NewRowPreview(parent)
 	-- The vendor window's list has this background and border too
 	local frame = CreateFrame("Frame", nil, parent, "InsetFrameTemplate")
