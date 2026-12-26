@@ -149,7 +149,7 @@ function ns.RegisterOptions(onchange)
 	)
 	AddOpacity(
 		category, "GnomishVendorShrinker_KnownOpacity", "knownopacity",
-		"Known item opacity", "How visible recipes, mounts, pets, toys, cosmetics and heirlooms are when you already have them",
+		"Known item opacity", "Fades out items you have already learned or collected. Lower values make them fainter.",
 		OnChange
 	)
 	AddDropdown(
