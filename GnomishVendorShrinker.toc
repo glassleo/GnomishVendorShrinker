@@ -5,7 +5,7 @@
 ## Author: Tekkub Stoutwrithe
 ## Version: 1.0.0
 ## SavedVariables: GnomishVendorShrinkerDB
-## IconTexture: 4548849
+## IconTexture: Interface\AddOns\GnomishVendorShrinker\icon.png
 
 ## Category: Inventory
 ## Category-deDE: Inventar
