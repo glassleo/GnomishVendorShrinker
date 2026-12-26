@@ -2,7 +2,7 @@
 	<!-- Holds the row preview in the options panel.  It has to be an EventFrame, that
 	     makes the panel update its scrolling when the height changes. -->
 	<EventFrame name="GnomishVendorShrinkerPreviewTemplate" virtual="true">
-		<Size x="280" y="88"/>
+		<Size x="280" y="96"/>
 		<Layers>
 			<Layer level="OVERLAY">
 				<FontString inherits="GameFontNormalSmall" text="Preview" justifyH="LEFT">

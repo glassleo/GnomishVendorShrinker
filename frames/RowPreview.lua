@@ -2,6 +2,8 @@
 local myname, ns = ...
 
 
+local WIDTH = 296 -- as wide as the vendor's rows next to a scroll bar
+local PADDING = 4
 local ITEMS = {
 	{
 		name = "Refreshing Spring Water", quality = 1, price = 25, isUsable = true,
@@ -29,14 +31,15 @@ local function Update(self)
 			item.isUsable, not item.isUsable and ns.unusablegradient or nil
 		)
 	end
-	self:SetHeight(layout.height * #ITEMS)
+	self:SetHeight(layout.height * #ITEMS + PADDING*2)
 end
 
 
 -- Rows like the ones in the vendor window, but with made up items and no clicking
 function ns.NewRowPreview(parent)
-	local frame = CreateFrame("Frame", nil, parent)
-	frame:SetSize(296, 1) -- as wide as the vendor's rows next to a scroll bar
+	-- The vendor window's list has this background and border too
+	local frame = CreateFrame("Frame", nil, parent, "InsetFrameTemplate")
+	frame:SetSize(WIDTH + PADDING*2, 1)
 
 	frame.rows = {}
 	for i in ipairs(ITEMS) do
@@ -47,11 +50,11 @@ function ns.NewRowPreview(parent)
 		row.AltCurrency:Hide()
 
 		if i == 1 then
-			row:SetPoint("TOPLEFT")
+			row:SetPoint("TOPLEFT", PADDING, -PADDING)
 		else
 			row:SetPoint("TOPLEFT", frame.rows[i-1], "BOTTOMLEFT")
 		end
-		row:SetPoint("RIGHT")
+		row:SetPoint("RIGHT", -PADDING, 0)
 
 		frame.rows[i] = row
 	end
