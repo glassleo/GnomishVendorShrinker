@@ -8,6 +8,12 @@ ns.dbdefaults = {rowsize = "medium", moneyformat = "coins", splitstack = "both"}
 
 -- The money formats are shown as this price in the dropdown
 local SAMPLEPRICE = 12345678
+local MONEYFORMATS = {
+	"coins", "coins-space",
+	"rounded", "rounded-space",
+	"numbers", "numbers-space",
+	"labels", "labels-space",
+}
 
 
 -- `choices` is a list of {value, label} pairs
@@ -77,15 +83,15 @@ function ns.RegisterOptions(onchange)
 		{{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}},
 		OnChange
 	)
+
+	local moneychoices = {}
+	for _,format in ipairs(MONEYFORMATS) do
+		table.insert(moneychoices, {format, ns.GetPriceText(SAMPLEPRICE, format)})
+	end
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money format", "How gold, silver and copper prices are shown",
-		{
-			{"coins", GetMoneyString(SAMPLEPRICE, true)},
-			{"rounded", GetMoneyString(ns.RoundUpPrice(SAMPLEPRICE), true)},
-			{"numbers", ns.GSC(SAMPLEPRICE)},
-			{"labels", ns.LabeledGSC(SAMPLEPRICE)},
-		},
+		moneychoices,
 		OnChange
 	)
 	AddDropdown(

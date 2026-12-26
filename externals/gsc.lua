@@ -15,13 +15,15 @@ local  SC = string.join('.',       SILVER,   COPPER00)
 --         cash - an integer representing a price in copper
 --   colorblind - force the use of colorblind mode, always printing out
 --                zero-value silver and copper
+--     breakup - optional function that turns the gold amount into a string with
+--               separators, defaults to BreakUpLargeNumbers
 --
 -- Returns a colored string
-function ns.GSC(cash, colorblind)
+function ns.GSC(cash, colorblind, breakup)
 	if not cash then return end
 
 	local g, s, c = floor(cash/10000), floor((cash/100)%100), cash%100
-	local g2 = BreakUpLargeNumbers(g)
+	local g2 = (breakup or BreakUpLargeNumbers)(g)
 
 	if colorblind or GetCVarBool("colorblindMode") then
 		if g > 0 then return string.format(GSC, g2, s, c)
