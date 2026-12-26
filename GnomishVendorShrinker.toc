@@ -1,6 +1,6 @@
 ## Interface: 120107
 
-## Title: GnomishVendorShrinker
+## Title: Gnomish Vendor Shrinker
 ## Notes: Compact scrolling vendor frame
 ## Author: Tekkub Stoutwrithe
 ## Version: 1.0.0

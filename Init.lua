@@ -27,6 +27,11 @@ function ns.OnLoad()
 	MerchantBuyBackItem:ClearAllPoints()
 	MerchantBuyBackItem:SetPoint("BOTTOMRIGHT", -7, 33)
 
+	-- Blizzard shrinks the buyback button's stack size, and does so again on every update
+	local function ResetCountScale(self) self.Count:SetScale(1) end
+	hooksecurefunc(MerchantBuyBackItemItemButton, "SetItemButtonScale", ResetCountScale)
+	ResetCountScale(MerchantBuyBackItemItemButton)
+
 	-- The little class select dropdown show trigget a refresh
 	hooksecurefunc("SetMerchantFilter", function() GVS:GetScript("OnShow")(GVS) end)
 

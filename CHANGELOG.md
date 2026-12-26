@@ -14,3 +14,4 @@ First release of this fork of Tekkub's Gnomish Vendor Shrinker, updated for WoW 
 - Costs you can't afford stand out in a stronger red, and unusable items have a softer background.
 - Rows use the full width when there is nothing to scroll.
 - The quantity box always buys the item it was opened for, even if you scroll the list.
+- The stack size on the buyback button is as large as on other items.
