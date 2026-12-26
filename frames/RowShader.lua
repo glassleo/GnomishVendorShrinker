@@ -4,7 +4,6 @@ local myname, ns = ...
 
 
 local RECIPE = C_Item.GetItemClassInfo(Enum.ItemClass.Recipe)
-local UNLEARNED_OPACITY, UNAVAILABLE_OPACITY = 0.45, 0.3
 local GARRISON_ICONS = {[1001489] = true, [1001490] = true, [1001491] = true}
 
 
@@ -35,32 +34,10 @@ local function RecipeNeedsRank(link)
 end
 
 
--- The same hue and brightness, but as saturated as possible.  Grays are not changed.
-local function Saturate(r, g, b)
-	local low, high = math.min(r, g, b), math.max(r, g, b)
-	if low == high then return r, g, b end
-
-	local scale = high / (high - low)
-	return (r - low) * scale, (g - low) * scale, (b - low) * scale
-end
-
-
--- Fades out a color from the options to the right
-local function NewGradient(hexcolor, opacity)
-	local r, g, b = CreateColorFromHexString(hexcolor):GetRGB()
-	local r2, g2, b2 = Saturate(r, g, b)
-	return {CreateColor(r, g, b, opacity), CreateColor(r2, g2, b2, 0)}
-end
-
-
--- Returns nil if this highlight is turned off
-function ns.GetUnlearnedGradient()
-	return ns.db.showunlearned and NewGradient(ns.db.unlearnedcolor, UNLEARNED_OPACITY) or nil
-end
-
-
+-- Fades out the color from the options to the right
 function ns.GetUnavailableGradient()
-	return NewGradient(ns.db.unavailablecolor, UNAVAILABLE_OPACITY)
+	local r, g, b = CreateColorFromHexString(ns.db.unavailablecolor):GetRGB()
+	return {CreateColor(r, g, b, 0.3), CreateColor(r, g, b, 0)}
 end
 
 
@@ -70,9 +47,6 @@ function ns.GetRowGradient(index)
 	if link and Knowable(link) then
 		if ns.knowns[link] then return nil end
 		if RecipeNeedsRank(link) then return ns.GetUnavailableGradient() end
-
-		local gradient = ns.GetUnlearnedGradient()
-		if gradient then return gradient end
 	end
 
 	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
