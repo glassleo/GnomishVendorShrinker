@@ -20,6 +20,12 @@ end
 
 
 local function GetCurencyCount(item)
+	local currencyid = tonumber(item:match("currency:(%d+)"))
+	if currencyid then
+		local info = C_CurrencyInfo.GetCurrencyInfo(currencyid)
+		return info and info.quantity
+	end
+
 	for _,id in ipairs(C_MerchantFrame.GetMerchantCurrencies() or {}) do
 		local info = C_CurrencyInfo.GetCurrencyInfo(id)
 		if info and info.name == item then return info.quantity end
