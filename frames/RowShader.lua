@@ -4,7 +4,7 @@ local myname, ns = ...
 
 
 local RECIPE = C_Item.GetItemClassInfo(Enum.ItemClass.Recipe)
-local OPACITY = 0.3 -- of the highlights
+local UNLEARNED_OPACITY, UNAVAILABLE_OPACITY = 0.45, 0.3
 local GARRISON_ICONS = {[1001489] = true, [1001490] = true, [1001491] = true}
 
 
@@ -46,21 +46,21 @@ end
 
 
 -- Fades out a color from the options to the right
-local function NewGradient(hexcolor)
+local function NewGradient(hexcolor, opacity)
 	local r, g, b = CreateColorFromHexString(hexcolor):GetRGB()
 	local r2, g2, b2 = Saturate(r, g, b)
-	return {CreateColor(r, g, b, OPACITY), CreateColor(r2, g2, b2, 0)}
+	return {CreateColor(r, g, b, opacity), CreateColor(r2, g2, b2, 0)}
 end
 
 
 -- Returns nil if this highlight is turned off
 function ns.GetUnlearnedGradient()
-	return ns.db.showunlearned and NewGradient(ns.db.unlearnedcolor) or nil
+	return ns.db.showunlearned and NewGradient(ns.db.unlearnedcolor, UNLEARNED_OPACITY) or nil
 end
 
 
 function ns.GetUnavailableGradient()
-	return NewGradient(ns.db.unavailablecolor)
+	return NewGradient(ns.db.unavailablecolor, UNAVAILABLE_OPACITY)
 end
 
 
