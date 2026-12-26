@@ -47,15 +47,22 @@ local function GetTextColor(price, link)
 end
 
 
+-- Returns the width that the cost takes up
+local function SetCost(self, texture, text, font)
+	icons[self]:SetTexture(texture)
+	texts[self]:SetFontObject(font)
+	texts[self]:SetText(text)
+	self:Show()
+
+	return texts[self]:GetStringWidth() + PADDING + ICONSIZE
+end
+
+
 local function SetValue(self, i, j, font)
 	indexes[self], ids[self] = i, j
 
 	local texture, price, link, name = GetMerchantItemCostItem(i, j)
-	icons[self]:SetTexture(texture)
-	texts[self]:SetFontObject(font)
-	texts[self]:SetText(GetTextColor(price, (link or name)).. price)
-
-	self:Show()
+	self:SetCost(texture, GetTextColor(price, (link or name)).. price, font)
 end
 
 
@@ -72,6 +79,7 @@ function ns.NewAltCurrencyItemFrame(parent)
 	icon:SetPoint("LEFT", text, "RIGHT", PADDING, 0)
 	icons[frame] = icon
 
+	frame.SetCost = SetCost
 	frame.SetValue = SetValue
 	frame.SizeToFit = ns.SizeToFit
 

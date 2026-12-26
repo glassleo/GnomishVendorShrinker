@@ -4,6 +4,7 @@ local myname, ns = ...
 
 local WIDTH = 296 -- as wide as the vendor's rows next to a scroll bar
 local PADDING = 4
+local TIMEWARPED_BADGE = 1166
 local ITEMS = {
 	{
 		name = "Refreshing Spring Water", quality = 1, price = 25, isUsable = true,
@@ -17,7 +18,18 @@ local ITEMS = {
 		name = "Enchanted Greatsword of the Fallen Kings", quality = 3, price = 12345075,
 		texture = "Interface\\Icons\\INV_Sword_04",
 	},
+	{
+		name = "Recipe: Spiced Murloc Stew", quality = 3, price = 0, isUsable = true,
+		texture = "Interface\\Icons\\INV_Scroll_03",
+		isUnlearned = true, currency = TIMEWARPED_BADGE, amount = 100,
+	},
 }
+
+
+local function GetGradient(item)
+	if not item.isUsable then return ns.unusablegradient end
+	if item.isUnlearned then return ns.unlearnedgradients[item.quality] end
+end
 
 
 -- Updates the rows to the current options
@@ -26,9 +38,13 @@ local function Update(self)
 	for i,row in ipairs(self.rows) do
 		local item = ITEMS[i]
 		row:SetLayout(layout)
+		if item.currency then
+			local info = C_CurrencyInfo.GetCurrencyInfo(item.currency)
+			row.AltCurrency:SetSampleCost(info and info.iconFileID, item.amount)
+		end
 		row:SetAppearance(
 			item.texture, ns.qualitycolors[item.quality].. item.name, item.price,
-			item.isUsable, not item.isUsable and ns.unusablegradient or nil
+			item.isUsable, GetGradient(item)
 		)
 	end
 	self:SetHeight(layout.height * #ITEMS + PADDING*2)
@@ -46,7 +62,7 @@ function ns.NewRowPreview(parent)
 		local row = ns.NewMerchantItemFrame(frame)
 		row:EnableMouse(false)
 		row.popout:EnableMouse(false)
-		row.AltCurrency:Hide()
+		row.AltCurrency:Hide() -- shown again for items that use it
 
 		if i == 1 then
 			row:SetPoint("TOPLEFT", PADDING, -PADDING)

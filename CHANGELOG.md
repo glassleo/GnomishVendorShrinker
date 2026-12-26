@@ -3,6 +3,7 @@
 ## 1.1.0
 
 - The separator in large numbers, comma or space, is now a setting of its own instead of part of the money format.
+- The preview in the options also shows an unlearned recipe that costs Timewarped Badges.
 
 ## 1.0.0
 

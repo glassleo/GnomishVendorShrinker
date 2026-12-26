@@ -44,6 +44,7 @@ GRADS = setmetatable(GRADS, {
 
 
 ns.unusablegradient = GRADS.red
+ns.unlearnedgradients = GRADS -- by item quality
 
 
 -- Returns nil if the row should have no background
