@@ -47,11 +47,11 @@ local function GetTextColor(price, link)
 end
 
 
--- Returns the width that the cost takes up
-local function SetCost(self, texture, text, font)
+-- `color` is an optional color code.  Returns the width that the cost takes up.
+local function SetCost(self, texture, amount, font, color)
 	icons[self]:SetTexture(texture)
 	texts[self]:SetFontObject(font)
-	texts[self]:SetText(text)
+	texts[self]:SetText((color or "").. ns.BreakUpNumber(amount))
 	self:Show()
 
 	return texts[self]:GetStringWidth() + PADDING + ICONSIZE
@@ -62,7 +62,7 @@ local function SetValue(self, i, j, font)
 	indexes[self], ids[self] = i, j
 
 	local texture, price, link, name = GetMerchantItemCostItem(i, j)
-	self:SetCost(texture, GetTextColor(price, (link or name)).. price, font)
+	self:SetCost(texture, price, font, GetTextColor(price, (link or name)))
 end
 
 

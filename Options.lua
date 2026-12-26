@@ -111,7 +111,7 @@ function ns.RegisterOptions(onchange)
 	end
 	AddDropdown(
 		category, "GnomishVendorShrinker_Separator", "separator",
-		"Large numbers", "How thousands are separated in large amounts of gold",
+		"Large numbers", "How thousands are separated in large prices",
 		separatorchoices,
 		OnChange
 	)
