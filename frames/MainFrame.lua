@@ -75,7 +75,7 @@ function ns.NewMainFrame()
 	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
 
 	local function ApplyLayout()
-		layout = LAYOUTS[ns.db.rowsize] or LAYOUTS.small
+		layout = LAYOUTS[ns.db.rowsize] or LAYOUTS.medium
 		scrollbar.step = layout.step
 		for _,row in ipairs(rows) do row:SetLayout(layout) end
 	end

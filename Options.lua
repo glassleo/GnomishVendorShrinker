@@ -3,7 +3,7 @@ local myname, ns = ...
 
 
 ns.dbname = "GnomishVendorShrinkerDB"
-ns.dbdefaults = {rowsize = "small"}
+ns.dbdefaults = {rowsize = "medium"}
 
 
 -- `onchange` is called after the player picks a different row size
