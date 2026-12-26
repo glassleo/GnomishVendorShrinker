@@ -8,6 +8,7 @@ Gnomish Vendor Shrinker replaces the default vendor UI with a compact, scrolling
 
 Releases can be downloaded from:
 
+- [CurseForge](https://www.curseforge.com/projects/1906814)
 - [GitHub](https://github.com/glassleo/GnomishVendorShrinker/releases)
 
 ## Buying items
