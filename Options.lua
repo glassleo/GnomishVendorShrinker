@@ -61,7 +61,7 @@ function ns.RegisterOptions(onchange)
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money display", "How gold, silver and copper prices are shown",
-		{{"coins", "Blizzard"}, {"numbers", "Numbers only"}},
+		{{"coins", "Default"}, {"numbers", "Numbers only"}},
 		function()
 			onchange()
 			UpdatePreview()
