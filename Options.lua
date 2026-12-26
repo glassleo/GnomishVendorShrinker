@@ -5,6 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
+	unlearnedcolor = "ff8080ff", unavailablecolor = "ffff0000",
 }
 
 
@@ -38,6 +39,18 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 		return container:GetData()
 	end
 	Settings.CreateDropdown(category, setting, GetOptions, tooltip)
+end
+
+
+-- The color is saved as a string like "ff8080ff", alpha first.  The color picker doesn't
+-- have opacity, so the alpha is not used.
+local function AddColor(category, variable, key, name, tooltip, onchange)
+	local setting = Settings.RegisterAddOnSetting(
+		category, variable, key, ns.db,
+		Settings.VarType.String, name, ns.dbdefaults[key]
+	)
+	setting:SetValueChangedCallback(onchange)
+	Settings.CreateColorSwatch(category, setting, tooltip)
 end
 
 
@@ -113,6 +126,16 @@ function ns.RegisterOptions(onchange)
 		category, "GnomishVendorShrinker_Separator", "separator",
 		"Large numbers", "How thousands are separated in large prices",
 		separatorchoices,
+		OnChange
+	)
+	AddColor(
+		category, "GnomishVendorShrinker_UnlearnedColor", "unlearnedcolor",
+		"Unlearned items", "The highlight for recipes, mounts, pets, toys, cosmetics and heirlooms you don't have yet",
+		OnChange
+	)
+	AddColor(
+		category, "GnomishVendorShrinker_UnavailableColor", "unavailablecolor",
+		"Unavailable items", "The highlight for items you can't use",
 		OnChange
 	)
 	AddDropdown(

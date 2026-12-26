@@ -34,9 +34,32 @@ local function RecipeNeedsRank(link)
 end
 
 
--- Also used by the preview in the options
-ns.unusablegradient = {CreateColor(1, 0, 0, 0.3), CreateColor(1, 0, 0, 0)} -- red
-ns.unlearnedgradient = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)} -- blue
+-- The same hue and brightness, but as saturated as possible.  Grays are not changed.
+local function Saturate(r, g, b)
+	local low, high = math.min(r, g, b), math.max(r, g, b)
+	if low == high then return r, g, b end
+
+	local scale = high / (high - low)
+	return (r - low) * scale, (g - low) * scale, (b - low) * scale
+end
+
+
+-- Fades out a color from the options to the right
+local function NewGradient(hexcolor, alpha)
+	local r, g, b = CreateColorFromHexString(hexcolor):GetRGB()
+	local r2, g2, b2 = Saturate(r, g, b)
+	return {CreateColor(r, g, b, alpha), CreateColor(r2, g2, b2, 0)}
+end
+
+
+function ns.GetUnlearnedGradient()
+	return NewGradient(ns.db.unlearnedcolor, 1)
+end
+
+
+function ns.GetUnavailableGradient()
+	return NewGradient(ns.db.unavailablecolor, 0.3)
+end
 
 
 -- Returns nil if the row should have no background
@@ -44,15 +67,15 @@ function ns.GetRowGradient(index)
 	local link = GetMerchantItemLink(index)
 	if not (link and Knowable(link)) then
 		local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
-		return not isUsable and ns.unusablegradient or nil
+		return not isUsable and ns.GetUnavailableGradient() or nil
 	end
 
 	if ns.knowns[link] then
 		return nil
 	elseif RecipeNeedsRank(link) then
-		return ns.unusablegradient
+		return ns.GetUnavailableGradient()
 	else
-		return ns.unlearnedgradient
+		return ns.GetUnlearnedGradient()
 	end
 end
 
@@ -81,7 +104,8 @@ end
 
 
 function ns.GetRowVertexColor(isUsable)
-	if isUsable then return 1.0, 1.0, 1.0
-	else             return 0.9, 0.0, 0.0
-	end
+	if isUsable then return 1.0, 1.0, 1.0 end
+
+	local r, g, b = CreateColorFromHexString(ns.db.unavailablecolor):GetRGB()
+	return r * 0.9, g * 0.9, b * 0.9
 end
