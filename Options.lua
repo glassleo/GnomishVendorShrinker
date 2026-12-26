@@ -27,21 +27,62 @@ local function AddDropdown(category, variable, key, name, tooltip, choices, onch
 end
 
 
+-- Adds sample rows that follow the options
+--
+-- Returns a function that updates them
+local function AddRowPreview(category)
+	local preview = ns.NewRowPreview(UIParent)
+	preview:Hide()
+
+	local initializer = Settings.CreateElementInitializer(
+		"GnomishVendorShrinkerPreviewTemplate", {name = "Preview"}
+	)
+
+	function initializer:GetExtent()
+		return preview:GetHeight()
+	end
+
+	local container
+	function initializer:InitFrame(frame)
+		container = frame
+		preview:SetParent(frame)
+		preview:ClearAllPoints()
+		preview:SetPoint("TOPLEFT", frame, "TOP", -46, 0)
+		preview:Show()
+	end
+
+	Settings.RegisterInitializer(category, initializer)
+
+	return function()
+		preview:Update()
+		if container then container:SetHeight(preview:GetHeight()) end
+	end
+end
+
+
 -- `onchange` is called after the player changes any option
 function ns.RegisterOptions(onchange)
 	local category = Settings.RegisterVerticalLayoutCategory("Gnomish Vendor Shrinker")
+
+	local UpdatePreview
+	local function OnChange()
+		onchange()
+		UpdatePreview()
+	end
 
 	AddDropdown(
 		category, "GnomishVendorShrinker_RowSize", "rowsize",
 		"Row size", "The size of the rows in the vendor list",
 		{{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}},
-		onchange
+		OnChange
 	)
+	UpdatePreview = AddRowPreview(category)
+
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money display", "How gold, silver and copper prices are shown",
 		{{"coins", GetMoneyString(SAMPLEPRICE, true)}, {"numbers", ns.GSC(SAMPLEPRICE)}},
-		onchange
+		OnChange
 	)
 
 	Settings.RegisterAddOnCategory(category)

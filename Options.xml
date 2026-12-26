@@ -1,0 +1,16 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- Holds the row preview in the options panel.  It has to be an EventFrame, that
+	     makes the panel move the options below it when its height changes. -->
+	<EventFrame name="GnomishVendorShrinkerPreviewTemplate" virtual="true">
+		<Size x="280" y="88"/>
+		<Layers>
+			<Layer level="OVERLAY">
+				<FontString inherits="GameFontNormalSmall" text="Preview" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOPLEFT" x="52" y="-5"/>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+	</EventFrame>
+</Ui>

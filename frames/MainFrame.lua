@@ -30,6 +30,11 @@ local LAYOUTS = {
 local MAXROWS = LAYOUTS.small.rows
 
 
+function ns.GetRowLayout()
+	return LAYOUTS[ns.db.rowsize] or LAYOUTS.medium
+end
+
+
 function ns.NewMainFrame()
 	local GVS = CreateFrame("frame", nil, MerchantBuyBackItem)
 
@@ -75,7 +80,7 @@ function ns.NewMainFrame()
 	scrollbar:SetPoint("BOTTOMRIGHT", -5, 2)
 
 	local function ApplyLayout()
-		layout = LAYOUTS[ns.db.rowsize] or LAYOUTS.medium
+		layout = ns.GetRowLayout()
 		scrollbar.step = layout.step
 		for _,row in ipairs(rows) do row:SetLayout(layout) end
 	end

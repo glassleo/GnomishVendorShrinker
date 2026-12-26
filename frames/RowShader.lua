@@ -43,26 +43,24 @@ GRADS = setmetatable(GRADS, {
 })
 
 
-function ns.GetRowGradient(index)
-	local gradient = DEFAULT_GRAD
-	local shown = false
+ns.unusablegradient = GRADS.red
 
-	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
-	if not isUsable then
-		gradient = GRADS.red
-		shown = true
+
+-- Returns nil if the row should have no background
+function ns.GetRowGradient(index)
+	local link = GetMerchantItemLink(index)
+	if not (link and Knowable(link)) then
+		local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
+		return not isUsable and GRADS.red or nil
 	end
 
-	local link = GetMerchantItemLink(index)
-	if not (link and Knowable(link)) then return gradient, shown end
-
 	if ns.knowns[link] then
-		return gradient, false
+		return nil
 	elseif RecipeNeedsRank(link) then
-		return GRADS.red, true
+		return GRADS.red
 	else
 		local _, _, quality = C_Item.GetItemInfo(link)
-		return quality and GRADS[quality] or DEFAULT_GRAD, true
+		return quality and GRADS[quality] or DEFAULT_GRAD
 	end
 end
 
@@ -75,6 +73,7 @@ local QUALITY_COLORS = setmetatable({}, {
 		return "|c".. hex
 	end
 })
+ns.qualitycolors = QUALITY_COLORS
 
 
 function ns.GetRowTextColor(index)
@@ -89,8 +88,7 @@ function ns.GetRowTextColor(index)
 end
 
 
-function ns.GetRowVertexColor(index)
-	local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
+function ns.GetRowVertexColor(isUsable)
 	if isUsable then return 1.0, 1.0, 1.0
 	else             return 0.9, 0.0, 0.0
 	end

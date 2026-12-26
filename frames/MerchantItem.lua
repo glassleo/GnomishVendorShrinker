@@ -112,6 +112,26 @@ local function BuyItem(self, fullstack)
 end
 
 
+-- Everything that is visible on the row, except for the alt currency
+--
+--     text - the item's name, with color codes and counts
+-- gradient - colors for the background, nil for no background
+local function SetAppearance(self, texture, text, price, isUsable, gradient)
+	if gradient then self.backdrop:SetGradient("HORIZONTAL", unpack(gradient)) end
+	self.backdrop:SetShown(gradient ~= nil)
+
+	self.icon:SetTexture(texture)
+	self.icon:SetVertexColor(ns.GetRowVertexColor(isUsable))
+
+	self.ItemName:SetText(text)
+	self.ItemPrice:SetPrice(price)
+
+	-- End the name where the cost starts, so long names wrap instead of overlapping
+	local cost = self.AltCurrency:IsShown() and self.AltCurrency or self.ItemPrice
+	self.ItemName:SetPoint("RIGHT", cost, "LEFT", -GAP, 0)
+end
+
+
 local function SetValue(self, i)
 	self:SetID(i)
 	self:Show()
@@ -119,26 +139,15 @@ local function SetValue(self, i)
 	local name, itemTexture, itemPrice, itemStackCount, numAvailable, isUsable, extendedCost = ns.GetMerchantItemInfo(i)
 	local link = GetMerchantItemLink(i)
 
-	local gradient, shown = ns.GetRowGradient(i)
-	self.backdrop:SetGradient("HORIZONTAL", unpack(gradient))
-	self.backdrop:SetShown(shown)
-
-	self.icon:SetTexture(itemTexture)
-	self.icon:SetVertexColor(ns.GetRowVertexColor(i))
-
 	local textcolor = ns.GetRowTextColor(i)
 	local text =
 		(numAvailable > -1 and ("["..numAvailable.."] ") or "")..
 		textcolor..
 		(name or "<Loading item data>")..
 		(itemStackCount > 1 and ("|r x"..itemStackCount) or "")
-	self.ItemName:SetText(text)
 
 	self.AltCurrency:SetValue(i)
-
-	-- End the name where the cost starts, so long names wrap instead of overlapping
-	local cost = self.AltCurrency:IsShown() and self.AltCurrency or self.ItemPrice
-	self.ItemName:SetPoint("RIGHT", cost, "LEFT", -GAP, 0)
+	self:SetAppearance(itemTexture, text, itemPrice, isUsable, ns.GetRowGradient(i))
 
 	-- Read by MerchantFrame_ConfirmExtendedItemCost
 	self.name, self.price = name, itemPrice
@@ -147,7 +156,6 @@ local function SetValue(self, i)
 	if extendedCost then
 		self.link, self.texture, self.extendedCost = link, itemTexture, true
 	end
-	self.ItemPrice:SetPrice(itemPrice)
 	if itemPrice > 0 then
 		self.Price = itemPrice
 	end
@@ -183,6 +191,7 @@ function ns.NewMerchantItemFrame(parent)
 	frame:SetScript("OnLeave", OnLeave)
 
 	frame.BuyItem = BuyItem
+	frame.SetAppearance = SetAppearance
 	frame.SetValue = SetValue
 	frame.SetLayout = SetLayout
 

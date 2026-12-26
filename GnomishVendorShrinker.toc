@@ -27,9 +27,11 @@ frames\MainFrame.lua
 frames\MerchantItem.lua
 frames\Price.lua
 frames\QtyPopout.lua
+frames\RowPreview.lua
 frames\RowShader.lua
 frames\SearchField.lua
 
+Options.xml
 Options.lua
 Init.lua
 KnownScanner.lua
