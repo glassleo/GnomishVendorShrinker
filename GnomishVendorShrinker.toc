@@ -16,7 +16,6 @@ externals\itemid.lua
 externals\size_to_fit.lua
 externals\tooltip_scanner.lua
 externals\ui-scrollbar.lua
-externals\ui-textinput.lua
 
 MerchantInfo.lua
 

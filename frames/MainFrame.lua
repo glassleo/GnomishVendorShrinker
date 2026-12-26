@@ -86,7 +86,7 @@ function ns.NewMainFrame()
 		if self:IsVisible() then Refresh() end
 	end
 
-	search:SetScript("OnTextChanged", Refresh)
+	search:HookScript("OnTextChanged", Refresh)
 
 	GVS:EnableMouseWheel(true)
 	GVS:SetScript("OnMouseWheel", function(self, value)

@@ -3,12 +3,13 @@ local myname, ns = ...
 
 
 function ns.NewSearchField(parent)
-  local editbox = ns.NewTextInput(parent)
-  editbox:SetPoint("BOTTOMLEFT", parent, "TOPLEFT", 55, 9)
+  -- The same template that the auction house search box is built on.  It has its
+  -- own scripts, so hook ours in instead of replacing them.
+  local editbox = CreateFrame("EditBox", nil, parent, "SearchBoxTemplate")
+  editbox:SetSize(105, 22)
+  editbox:SetPoint("BOTTOMLEFT", parent, "TOPLEFT", 55, 14)
 
-  editbox.placeholder:SetText("Search...")
-
-  editbox:SetScript("OnEnter", function(self)
+  editbox:HookScript("OnEnter", function(self)
   	GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
   	GameTooltip:AddLine("Enter an item name to search")
   	GameTooltip:AddLine(" ")
@@ -23,8 +24,8 @@ function ns.NewSearchField(parent)
   	GameTooltip:Show()
   end)
 
-  editbox:SetScript("OnLeave", GameTooltip_Hide)
-  editbox:SetScript("OnShow", function(self) self:SetText("") end)
+  editbox:HookScript("OnLeave", GameTooltip_Hide)
+  editbox:HookScript("OnShow", function(self) self:SetText("") end)
 
   return editbox
 end
