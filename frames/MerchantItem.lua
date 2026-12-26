@@ -176,7 +176,7 @@ local function SetLayout(self, layout)
 	self.ItemName:SetFontObject(layout.namefont)
 	self.ItemName:SetMaxLines(layout.namelines)
 	self.ItemPrice:SetFont(layout.pricefont)
-	self.AltCurrency.font = layout.costfont
+	self.AltCurrency.font = layout.pricefont
 
 	-- Without the arrow button, the price moves to the edge of the row
 	local hasbutton = ns.db.splitstack ~= "click"

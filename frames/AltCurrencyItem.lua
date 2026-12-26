@@ -70,7 +70,7 @@ function ns.NewAltCurrencyItemFrame(parent)
 	local frame = CreateFrame("Frame", nil, parent)
 	frame:SetSize(ICONSIZE, ICONSIZE)
 
-	local text = frame:CreateFontString(nil, nil, "NumberFontNormalSmall")
+	local text = frame:CreateFontString(nil, nil, "NumberFontNormal")
 	text:SetPoint("LEFT")
 	texts[frame] = text
 
