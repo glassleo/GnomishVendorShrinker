@@ -4,6 +4,8 @@ This is an updated version of [Gnomish Vendor Shrinker](https://github.com/TekNo
 
 Gnomish Vendor Shrinker replaces the default vendor UI with a compact, scrolling list that shows one item per line, so there is no paging. A search box helps you find what you're after on vendors with hundreds of items.
 
+<img width="421" height="595" alt="A Shrunken Vendor" src="screenshot.png" />
+
 Releases can be downloaded from:
 
 - [GitHub](https://github.com/glassleo/GnomishVendorShrinker/releases)
