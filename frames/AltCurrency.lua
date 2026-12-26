@@ -31,6 +31,16 @@ local function SetValue(self, i)
 end
 
 
+-- Shows a cost that isn't from the vendor, for the preview in the options.  SizeToFit
+-- only works while the frame is visible, and the preview is also updated when hidden.
+local function SetSampleCost(self, texture, amount)
+	local item = itemframesets[self][1]
+	item:EnableMouse(false) -- its tooltip only works for the vendor's items
+	self:SetSize(item:SetCost(texture, amount, self.font), item:GetHeight())
+	self:Show()
+end
+
+
 local frames = {}
 local MT = {__index = NewItemFrame}
 function ns.NewAltCurrencyFrame(parent)
@@ -44,6 +54,7 @@ function ns.NewAltCurrencyFrame(parent)
 	itemframesets[frame] = setmetatable(t, MT)
 
 	frame.SetValue = SetValue
+	frame.SetSampleCost = SetSampleCost
 	frame.SizeToFit = ns.SizeToFit
 
 	return frame

@@ -4,6 +4,7 @@ local myname, ns = ...
 
 local WIDTH = 296 -- as wide as the vendor's rows next to a scroll bar
 local PADDING = 4
+local TIMEWARPED_BADGE = 1166
 local ITEMS = {
 	{
 		name = "Refreshing Spring Water", quality = 1, price = 25, isUsable = true,
@@ -14,10 +15,21 @@ local ITEMS = {
 		texture = "Interface\\Icons\\INV_Misc_Bag_08",
 	},
 	{
-		name = "Enchanted Greatsword of the Fallen Kings", quality = 3, price = 125075,
+		name = "Enchanted Greatsword of the Fallen Kings", quality = 3, price = 12345075,
 		texture = "Interface\\Icons\\INV_Sword_04",
 	},
+	{
+		name = "Timely Buzzbee", quality = 4, price = 0, isUsable = true,
+		id = 232624, -- a mount, its icon comes from the game
+		isUnlearned = true, currency = TIMEWARPED_BADGE, amount = 5000,
+	},
 }
+
+
+local function GetGradient(item)
+	if not item.isUsable then return ns.unusablegradient end
+	if item.isUnlearned then return ns.unlearnedgradient end
+end
 
 
 -- Updates the rows to the current options
@@ -26,16 +38,21 @@ local function Update(self)
 	for i,row in ipairs(self.rows) do
 		local item = ITEMS[i]
 		row:SetLayout(layout)
+		if item.currency then
+			local info = C_CurrencyInfo.GetCurrencyInfo(item.currency)
+			row.AltCurrency:SetSampleCost(info and info.iconFileID, item.amount)
+		end
 		row:SetAppearance(
-			item.texture, ns.qualitycolors[item.quality].. item.name, item.price,
-			item.isUsable, not item.isUsable and ns.unusablegradient or nil
+			item.texture or C_Item.GetItemIconByID(item.id),
+			ns.qualitycolors[item.quality].. item.name, item.price,
+			item.isUsable, GetGradient(item)
 		)
 	end
 	self:SetHeight(layout.height * #ITEMS + PADDING*2)
 end
 
 
--- Rows like the ones in the vendor window, but with made up items and no clicking
+-- Rows like the ones in the vendor window, but with sample items and no clicking
 function ns.NewRowPreview(parent)
 	-- The vendor window's list has this background and border too
 	local frame = CreateFrame("Frame", nil, parent, "InsetFrameTemplate")
@@ -46,7 +63,7 @@ function ns.NewRowPreview(parent)
 		local row = ns.NewMerchantItemFrame(frame)
 		row:EnableMouse(false)
 		row.popout:EnableMouse(false)
-		row.AltCurrency:Hide()
+		row.AltCurrency:Hide() -- shown again for items that use it
 
 		if i == 1 then
 			row:SetPoint("TOPLEFT", PADDING, -PADDING)

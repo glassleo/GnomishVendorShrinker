@@ -18,14 +18,21 @@ local function BreakUpWithSpaces(amount)
 end
 
 
+-- `separator` is optional, and defaults to the one picked in the options
+function ns.BreakUpNumber(amount, separator)
+	if (separator or ns.db.separator) == "space" then return BreakUpWithSpaces(amount) end
+	return BreakUpLargeNumbers(amount)
+end
+
+
 -- Converts a price in copper into a colored string like 1,234g 56s 78c.  Like ns.GSC,
 -- it leaves out silver and copper on very large prices.
-local function LabeledGSC(cash, breakup)
+local function LabeledGSC(cash)
 	local g, s, c = floor(cash/10000), floor(cash/100)%100, cash%100
 	if g > 99999 then s, c = 0, 0 end
 
 	local parts = {}
-	if g > 0 then table.insert(parts, "|cffffd700".. breakup(g).. "g|r") end
+	if g > 0 then table.insert(parts, "|cffffd700".. ns.BreakUpNumber(g).. "g|r") end
 	if s > 0 then table.insert(parts, "|cffc7c7cf".. s.. "s|r") end
 	if c > 0 then table.insert(parts, "|cffeda55f".. c.. "c|r") end
 	return table.concat(parts, " ")
@@ -44,16 +51,9 @@ end
 local FORMATS = {
 	coins = {},
 	rounded = {round = true},
-	numbers = {text = function(cash, breakup) return ns.GSC(cash, nil, breakup) end},
+	numbers = {text = function(cash) return ns.GSC(cash, nil, ns.BreakUpNumber) end},
 	labels = {text = LabeledGSC},
 }
-for _,name in ipairs({"coins", "rounded", "numbers", "labels"}) do
-	local format = FORMATS[name]
-	format.breakup = BreakUpLargeNumbers
-	FORMATS[name.. "-space"] = {
-		round = format.round, text = format.text, breakup = BreakUpWithSpaces,
-	}
-end
 
 
 -- Returns the price as text, with the coins as icons in it (or letters in
@@ -61,18 +61,18 @@ end
 function ns.GetPriceText(price, formatname)
 	local format = FORMATS[formatname] or FORMATS.coins
 	if format.round then price = RoundUp(price) end
-	if format.text then return format.text(price, format.breakup) end
+	if format.text then return format.text(price) end
 
 	-- The first number is the only one that can be large
 	local text = GetMoneyString(price)
-	return (text:gsub("^%d+", function(amount) return format.breakup(tonumber(amount)) end))
+	return (text:gsub("^%d+", function(amount) return ns.BreakUpNumber(tonumber(amount)) end))
 end
 
 
 -- The coins are separate textures.  With icons inside the text (as made by
 -- GetMoneyString) the game measures the width wrong, and the coins don't line up
 -- from row to row.
-local function SetCoins(self, price, breakup)
+local function SetCoins(self, price)
 	local x, last = 0
 	for i=3,1,-1 do
 		local coin, value = self.coins[i], COINS[i].value
@@ -89,7 +89,7 @@ local function SetCoins(self, price, breakup)
 			-- Reserve two digits, so the next coin is in the same place on every row
 			coin.text:SetText("00")
 			local width = coin.text:GetStringWidth()
-			coin.text:SetText(breakup(amount))
+			coin.text:SetText(ns.BreakUpNumber(amount))
 			coin.text:SetPoint("RIGHT", -x, 0)
 
 			last = x + coin.text:GetStringWidth()
@@ -115,7 +115,7 @@ local function SetPrice(self, price)
 			width = self.text:GetStringWidth()
 		else
 			if format.round then price = RoundUp(price) end
-			width = SetCoins(self, price, format.breakup)
+			width = SetCoins(self, price)
 		end
 	end
 	self:SetWidth(math.max(width, 1))

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Mounts, pets and cosmetics you don't have yet are now highlighted, like recipes, toys and heirlooms already were. The highlight is always blue, instead of the color of the item's quality.
+- The separator in large numbers, comma or space, is now a setting of its own instead of part of the money format. It also applies to other currencies.
+- The preview in the options also shows an unlearned mount that costs Timewarped Badges.
+- Other currencies use the same font size as money.
+
 ## 1.0.0
 
 First release of this fork of Tekkub's Gnomish Vendor Shrinker, updated for WoW 12.1.7. The original addon's history is in `changelog.txt` in the repository.

@@ -7,13 +7,38 @@ local function HasHeirloom(id)
 end
 
 
+local function HasMount(id)
+	local mount = C_MountJournal.GetMountFromItem(id)
+	return mount and select(11, C_MountJournal.GetMountInfoByID(mount))
+end
+
+
+local function HasPet(id)
+	local species = select(13, C_PetJournal.GetPetInfoByItemID(id))
+	return species and C_PetJournal.GetNumCollectedInfo(species) > 0
+end
+
+
+local function HasCosmetic(link)
+	return C_Item.IsCosmeticItem(link) and C_TransmogCollection.PlayerHasTransmogByItemInfo(link)
+end
+
+
 local function IsKnownText(text)
 	return text == ITEM_SPELL_KNOWN
 end
 
 
+-- Recipes and cosmetic sets have no simple check of their own, but say that they're
+-- known in the tooltip
 local function IsKnown(link)
 	return ns.FindInTooltip(link, IsKnownText)
+end
+
+
+local function IsCollected(id, link)
+	return HasHeirloom(id) or HasMount(id) or HasPet(id) or PlayerHasToy(id)
+		or HasCosmetic(link) or IsKnown(link)
 end
 
 
@@ -22,7 +47,7 @@ ns.knowns = setmetatable({}, {
 		local id = ns.ids[i]
 		if not id then return end
 
-		if HasHeirloom(id) or IsKnown(i) then
+		if IsCollected(id, i) then
 			t[i] = true
 			return true
 		end

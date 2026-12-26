@@ -47,15 +47,22 @@ local function GetTextColor(price, link)
 end
 
 
+-- `color` is an optional color code.  Returns the width that the cost takes up.
+local function SetCost(self, texture, amount, font, color)
+	icons[self]:SetTexture(texture)
+	texts[self]:SetFontObject(font)
+	texts[self]:SetText((color or "").. ns.BreakUpNumber(amount))
+	self:Show()
+
+	return texts[self]:GetStringWidth() + PADDING + ICONSIZE
+end
+
+
 local function SetValue(self, i, j, font)
 	indexes[self], ids[self] = i, j
 
 	local texture, price, link, name = GetMerchantItemCostItem(i, j)
-	icons[self]:SetTexture(texture)
-	texts[self]:SetFontObject(font)
-	texts[self]:SetText(GetTextColor(price, (link or name)).. price)
-
-	self:Show()
+	self:SetCost(texture, price, font, GetTextColor(price, (link or name)))
 end
 
 
@@ -63,7 +70,7 @@ function ns.NewAltCurrencyItemFrame(parent)
 	local frame = CreateFrame("Frame", nil, parent)
 	frame:SetSize(ICONSIZE, ICONSIZE)
 
-	local text = frame:CreateFontString(nil, nil, "NumberFontNormalSmall")
+	local text = frame:CreateFontString(nil, nil, "NumberFontNormal")
 	text:SetPoint("LEFT")
 	texts[frame] = text
 
@@ -72,6 +79,7 @@ function ns.NewAltCurrencyItemFrame(parent)
 	icon:SetPoint("LEFT", text, "RIGHT", PADDING, 0)
 	icons[frame] = icon
 
+	frame.SetCost = SetCost
 	frame.SetValue = SetValue
 	frame.SizeToFit = ns.SizeToFit
 

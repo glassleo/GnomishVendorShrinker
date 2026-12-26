@@ -4,17 +4,25 @@ local myname, ns = ...
 
 
 local RECIPE = C_Item.GetItemClassInfo(Enum.ItemClass.Recipe)
-local MISC = C_Item.GetItemClassInfo(Enum.ItemClass.Miscellaneous)
 local GARRISON_ICONS = {[1001489] = true, [1001490] = true, [1001491] = true}
+
+
+-- Cosmetic items, and items that teach a whole set
+local function IsCosmetic(link)
+	return C_Item.IsCosmeticItem(link) or C_Item.GetItemLearnTransmogSet(link)
+end
 
 
 local function Knowable(link)
 	local id = ns.ids[link]
 	if not id then return false end
 	if C_Heirloom.IsItemHeirloom(id) then return true end
+	if C_MountJournal.GetMountFromItem(id) then return true end
+	if C_PetJournal.GetPetInfoByItemID(id) then return true end
+	if select(2, C_ToyBox.GetToyInfo(id)) then return true end
+	if IsCosmetic(link) then return true end
 
 	local _, _, _, _, _, class, _, _, _, texture = C_Item.GetItemInfo(link)
-	if class == MISC and select(2, C_ToyBox.GetToyInfo(id)) then return true end
 	if class == RECIPE or GARRISON_ICONS[texture] then return true end
 end
 
@@ -26,24 +34,9 @@ local function RecipeNeedsRank(link)
 end
 
 
-local DEFAULT_GRAD = {CreateColor(0, 1, 0, 0.75), CreateColor(0, 1, 0, 0)} -- green
-local GRADS = {
-	red = {CreateColor(1, 0, 0, 0.3), CreateColor(1, 0, 0, 0)},
-	[1] = {CreateColor(1, 1, 1, 0.75), CreateColor(1, 1, 1, 0)}, -- white
-	[2] = DEFAULT_GRAD, -- green
-	[3] = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)}, -- blue
-	[4] = {CreateColor(1, 0, 1, 0.75), CreateColor(1, 0, 1, 0)}, -- purple
-	[7] = {CreateColor(1, .75, .5, 0.75), CreateColor(1, .75, .5, 0)}, -- heirloom
-}
-GRADS = setmetatable(GRADS, {
-	__index = function(t,i)
-		t[i] = DEFAULT_GRAD
-		return DEFAULT_GRAD
-	end
-})
-
-
-ns.unusablegradient = GRADS.red
+-- Also used by the preview in the options
+ns.unusablegradient = {CreateColor(1, 0, 0, 0.3), CreateColor(1, 0, 0, 0)} -- red
+ns.unlearnedgradient = {CreateColor(0.5, 0.5, 1, 1), CreateColor(0, 0, 1, 0)} -- blue
 
 
 -- Returns nil if the row should have no background
@@ -51,16 +44,15 @@ function ns.GetRowGradient(index)
 	local link = GetMerchantItemLink(index)
 	if not (link and Knowable(link)) then
 		local _, _, _, _, _, isUsable = ns.GetMerchantItemInfo(index)
-		return not isUsable and GRADS.red or nil
+		return not isUsable and ns.unusablegradient or nil
 	end
 
 	if ns.knowns[link] then
 		return nil
 	elseif RecipeNeedsRank(link) then
-		return GRADS.red
+		return ns.unusablegradient
 	else
-		local _, _, quality = C_Item.GetItemInfo(link)
-		return quality and GRADS[quality] or DEFAULT_GRAD
+		return ns.unlearnedgradient
 	end
 end
 

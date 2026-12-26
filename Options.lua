@@ -3,17 +3,25 @@ local myname, ns = ...
 
 
 ns.dbname = "GnomishVendorShrinkerDB"
-ns.dbdefaults = {rowsize = "medium", moneyformat = "coins", splitstack = "both"}
-
-
--- The money formats are shown as this price in the dropdown
-local SAMPLEPRICE = 12345678
-local MONEYFORMATS = {
-	"coins", "coins-space",
-	"rounded", "rounded-space",
-	"numbers", "numbers-space",
-	"labels", "labels-space",
+ns.dbdefaults = {
+	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
 }
+
+
+-- The money formats are shown as this price in the dropdown.  It's too small to have a
+-- separator, since that is a setting of its own.
+local SAMPLEPRICE = 1234567
+local MONEYFORMATS = {"coins", "rounded", "numbers", "labels"}
+
+local SAMPLENUMBER = 1234567
+local SEPARATORS = {"comma", "space"}
+
+
+-- In 1.0.0 the separator was part of the money format, like "coins-space"
+local function UpgradeSettings()
+	local format = ns.db.moneyformat:match("^(%a+)-space$")
+	if format then ns.db.moneyformat, ns.db.separator = format, "space" end
+end
 
 
 -- `choices` is a list of {value, label} pairs
@@ -68,6 +76,8 @@ end
 
 -- `onchange` is called after the player changes any option
 function ns.RegisterOptions(onchange)
+	UpgradeSettings()
+
 	local category = Settings.RegisterVerticalLayoutCategory("Gnomish Vendor Shrinker")
 
 	local UpdatePreview
@@ -92,6 +102,17 @@ function ns.RegisterOptions(onchange)
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money format", "How gold, silver and copper prices are shown",
 		moneychoices,
+		OnChange
+	)
+
+	local separatorchoices = {}
+	for _,separator in ipairs(SEPARATORS) do
+		table.insert(separatorchoices, {separator, ns.BreakUpNumber(SAMPLENUMBER, separator)})
+	end
+	AddDropdown(
+		category, "GnomishVendorShrinker_Separator", "separator",
+		"Large numbers", "How thousands are separated in large prices",
+		separatorchoices,
 		OnChange
 	)
 	AddDropdown(
