@@ -10,17 +10,17 @@ local COINS = {
 }
 
 
--- Converts a price in copper into a colored string like 1,234g56s78c.  Like ns.GSC,
+-- Converts a price in copper into a colored string like 1,234g 56s 78c.  Like ns.GSC,
 -- it leaves out silver and copper on very large prices.
 function ns.LabeledGSC(cash)
 	local g, s, c = floor(cash/10000), floor(cash/100)%100, cash%100
 	if g > 99999 then s, c = 0, 0 end
 
-	local text = ""
-	if g > 0 then text = text.. "|cffffd700".. BreakUpLargeNumbers(g).. "g|r" end
-	if s > 0 then text = text.. "|cffc7c7cf".. s.. "s|r" end
-	if c > 0 then text = text.. "|cffeda55f".. c.. "c|r" end
-	return text
+	local parts = {}
+	if g > 0 then table.insert(parts, "|cffffd700".. BreakUpLargeNumbers(g).. "g|r") end
+	if s > 0 then table.insert(parts, "|cffc7c7cf".. s.. "s|r") end
+	if c > 0 then table.insert(parts, "|cffeda55f".. c.. "c|r") end
+	return table.concat(parts, " ")
 end
 
 
