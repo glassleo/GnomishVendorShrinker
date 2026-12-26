@@ -136,6 +136,10 @@ local function SetValue(self, i)
 
 	self.AltCurrency:SetValue(i)
 
+	-- End the name where the cost starts, so long names wrap instead of overlapping
+	local cost = self.AltCurrency:IsShown() and self.AltCurrency or self.ItemPrice
+	self.ItemName:SetPoint("RIGHT", cost, "LEFT", -GAP, 0)
+
 	-- Read by MerchantFrame_ConfirmExtendedItemCost
 	self.name, self.price = name, itemPrice
 	self.showNonrefundablePrompt = not C_MerchantFrame.IsMerchantItemRefundable(i)
@@ -162,6 +166,7 @@ local function SetLayout(self, layout)
 	self:SetHeight(layout.height)
 	self.iconframe:SetSize(layout.icon, layout.icon)
 	self.ItemName:SetFontObject(layout.namefont)
+	self.ItemName:SetMaxLines(layout.namelines)
 	self.ItemPrice:SetFontObject(layout.pricefont)
 	self.AltCurrency.font = layout.costfont
 end
@@ -211,7 +216,6 @@ function ns.NewMerchantItemFrame(parent)
 
 	local ItemName = frame:CreateFontString(nil, nil, "GameFontNormalSmall")
 	ItemName:SetPoint("LEFT", icon, "RIGHT", GAP, 0)
-	ItemName:SetPoint("RIGHT", AltCurrency, "LEFT", -GAP, 0)
 	ItemName:SetJustifyH("LEFT")
 	frame.ItemName = ItemName
 

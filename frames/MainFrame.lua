@@ -10,13 +10,13 @@ ns.LibItemSearch = nil
 local LAYOUTS = {
 	small = {
 		rows = 14, height = 21, icon = 17, step = 5,
-		namefont = "GameFontNormalSmall",
+		namefont = "GameFontNormalSmall", namelines = 2,
 		pricefont = "NumberFontNormal",
 		costfont = "NumberFontNormalSmall",
 	},
 	large = {
 		rows = 7, height = 42, icon = 34, step = 3,
-		namefont = "GameFontNormal",
+		namefont = "GameFontNormal", namelines = 3,
 		pricefont = "NumberFontNormalLarge",
 		costfont = "NumberFontNormal",
 	},
