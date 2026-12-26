@@ -3,7 +3,7 @@
 ## 1.1.0
 
 - Unlearned recipes, toys and heirlooms are no longer highlighted.
-- Recipes, toys and heirlooms you already have are now faded out instead of grayed out, and so are mounts, pets and cosmetics. A new option sets their opacity.
+- Mounts, pets and cosmetics you already have are now grayed out, like recipes, toys and heirlooms already were. The icon is gray too, and a new option turns this off.
 - New option for the highlight color of items you can't use.
 - The separator in large numbers, comma or space, is now a setting of its own instead of part of the money format. It also applies to other currencies.
 - The preview in the options also shows a mount that costs Timewarped Badges.

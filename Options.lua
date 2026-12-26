@@ -5,7 +5,7 @@ local myname, ns = ...
 ns.dbname = "GnomishVendorShrinkerDB"
 ns.dbdefaults = {
 	rowsize = "medium", moneyformat = "coins", separator = "comma", splitstack = "both",
-	unavailablecolor = "ffff0000", knownopacity = 0.5,
+	unavailablecolor = "ffff0000", graylearned = true,
 }
 
 
@@ -54,17 +54,13 @@ local function AddColor(category, variable, key, name, tooltip, onchange)
 end
 
 
--- A slider in steps of 5%, saved as a number from 0 to 1
-local function AddOpacity(category, variable, key, name, tooltip, onchange)
+local function AddCheckbox(category, variable, key, name, tooltip, onchange)
 	local setting = Settings.RegisterAddOnSetting(
 		category, variable, key, ns.db,
-		Settings.VarType.Number, name, ns.dbdefaults[key]
+		Settings.VarType.Boolean, name, ns.dbdefaults[key]
 	)
 	setting:SetValueChangedCallback(onchange)
-
-	local options = Settings.CreateSliderOptions(0.1, 1, 0.05)
-	options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, FormatPercentageRounded)
-	Settings.CreateSlider(category, setting, options, tooltip)
+	Settings.CreateCheckbox(category, setting, tooltip)
 end
 
 
@@ -147,9 +143,9 @@ function ns.RegisterOptions(onchange)
 		"Unavailable items", "The highlight for items you can't use",
 		OnChange
 	)
-	AddOpacity(
-		category, "GnomishVendorShrinker_KnownOpacity", "knownopacity",
-		"Known item opacity", "Fades out items you have already learned or collected. Lower values make them fainter.",
+	AddCheckbox(
+		category, "GnomishVendorShrinker_GrayLearned", "graylearned",
+		"Gray out learned items", "Show items you have already learned or collected in gray",
 		OnChange
 	)
 	AddDropdown(

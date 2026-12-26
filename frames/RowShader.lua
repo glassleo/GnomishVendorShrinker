@@ -74,11 +74,10 @@ function ns.GetRowTextColor(index)
 end
 
 
--- Fades out the whole row if the item is already known
-function ns.GetRowAlpha(index)
+-- True if the item is something the player has already learned or collected
+function ns.IsRowKnown(index)
 	local link = GetMerchantItemLink(index)
-	if link and Knowable(link) and ns.knowns[link] then return ns.db.knownopacity end
-	return 1
+	return link and Knowable(link) and ns.knowns[link] and true or false
 end
 
 

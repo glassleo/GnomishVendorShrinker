@@ -18,7 +18,7 @@ Releases can be downloaded from:
 - **Shift-right-click**, or click the arrow button next to the price, to choose how many to buy.
 - **Ctrl-click** and **shift-click** work as usual, to preview an item or link it in chat.
 
-Items you can't use are highlighted in red, or in a color you pick in the options. Recipes, mounts, pets, toys, cosmetics and heirlooms you already have are faded out.
+Items you can't use are highlighted in red, or in a color you pick in the options. Recipes, mounts, pets, toys, cosmetics and heirlooms you already have are grayed out.
 
 ## Options
 
@@ -28,7 +28,7 @@ You can find these under **Options > AddOns > Gnomish Vendor Shrinker**:
 - **Money format:** coin icons, coins rounded up to the closest gold or silver, or one of two compact text formats.
 - **Large numbers:** separate thousands with a comma or a space.
 - **Unavailable items:** the highlight color for items you can't use.
-- **Known item opacity:** how faded the items you already have are.
+- **Gray out learned items:** turn off the gray names and icons for items you already have.
 - **Stack splitting:** use the arrow button, shift-right-click, or both.
 
 ## Issues
