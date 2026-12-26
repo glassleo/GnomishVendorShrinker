@@ -4,6 +4,7 @@ local myname, ns = ...
 
 local GAP = 4
 local POPOUTHEIGHT = 21
+local GRAY = "|cffbfbfbf"
 
 
 local function PriceIsAltCurrency(index)
@@ -117,16 +118,26 @@ end
 
 -- Everything that is visible on the row, except for the alt currency
 --
---     text - the item's name, with color codes and counts
+--     name - the item's name
+--    color - color code for the name
+--   before - text to show before the name, like the number in stock
+--    after - text to show after the name, like the stack size
 -- gradient - colors for the background, nil for no background
-local function SetAppearance(self, texture, text, price, isUsable, gradient)
+--  isKnown - true if the item is already learned, which can gray out the name and icon
+local function SetAppearance(self, texture, name, color, before, after, price, isUsable, gradient, isKnown)
+	local isGray = isKnown and ns.db.graylearned
+
 	if gradient then self.backdrop:SetGradient("HORIZONTAL", unpack(gradient)) end
 	self.backdrop:SetShown(gradient ~= nil)
 
 	self.icon:SetTexture(texture)
-	self.icon:SetVertexColor(ns.GetRowVertexColor(isUsable))
+	self.icon:SetVertexColor(ns.GetRowVertexColor(isUsable or isKnown))
+	self.icon:SetDesaturation(isGray and 1 or 0)
 
-	self.ItemName:SetText(text)
+	self.ItemName:SetText(
+		isGray and (GRAY.. before.. name.. after)
+		or (before.. color.. name.. "|r".. after)
+	)
 	self.ItemPrice:SetPrice(price)
 
 	-- End the name where the cost starts, so long names wrap instead of overlapping
@@ -142,16 +153,13 @@ local function SetValue(self, i)
 	local name, itemTexture, itemPrice, itemStackCount, numAvailable, isUsable, extendedCost = ns.GetMerchantItemInfo(i)
 	local link = GetMerchantItemLink(i)
 
-	local textcolor = ns.GetRowTextColor(i)
-	local text =
-		(numAvailable > -1 and ("["..numAvailable.."] ") or "")..
-		textcolor..
-		(name or "<Loading item data>")..
-		(itemStackCount > 1 and ("|r x"..itemStackCount) or "")
-
 	self.AltCurrency:SetValue(i)
-	self:SetAppearance(itemTexture, text, itemPrice, isUsable, ns.GetRowGradient(i))
-	self:SetAlpha(ns.GetRowAlpha(i))
+	self:SetAppearance(
+		itemTexture, name or "<Loading item data>", ns.GetRowTextColor(i),
+		numAvailable > -1 and ("["..numAvailable.."] ") or "",
+		itemStackCount > 1 and (" x"..itemStackCount) or "",
+		itemPrice, isUsable, ns.GetRowGradient(i), ns.IsRowKnown(i)
+	)
 
 	-- Read by MerchantFrame_ConfirmExtendedItemCost
 	self.name, self.price = name, itemPrice

@@ -38,10 +38,9 @@ local function Update(self)
 		end
 		row:SetAppearance(
 			item.texture or C_Item.GetItemIconByID(item.id),
-			ns.qualitycolors[item.quality].. item.name, item.price,
-			item.isUsable, not item.isUsable and ns.GetUnavailableGradient() or nil
+			item.name, ns.qualitycolors[item.quality], "", "", item.price,
+			item.isUsable, not item.isUsable and ns.GetUnavailableGradient() or nil, item.isKnown
 		)
-		row:SetAlpha(item.isKnown and ns.db.knownopacity or 1)
 	end
 	self:SetHeight(layout.height * #ITEMS + PADDING*2)
 end
