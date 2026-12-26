@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0
+
+First release of this fork of Tekkub's Gnomish Vendor Shrinker, updated for WoW 12.1.7. The original addon's history is in `changelog.txt` in the repository.
+
+- Works on current retail again.
+- New options panel under Options > AddOns, with a preview:
+  - Size: small, medium (default) or large rows.
+  - Money format: coin icons, rounded up coins, or two compact formats, each with commas or spaces.
+  - Stack splitting: the arrow button, shift-right-click, or either one (default).
+- New scroll bar and search box in Blizzard's current style.
+- Long item names wrap instead of running over the price.
+- Costs you can't afford stand out in a stronger red, and unusable items have a softer background.
+- Rows use the full width when there is nothing to scroll.
+- The quantity box always buys the item it was opened for, even if you scroll the list.

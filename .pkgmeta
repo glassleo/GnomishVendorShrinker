@@ -1,3 +1,11 @@
+package-as: GnomishVendorShrinker
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - changelog.txt
+  - externals.txt
+
 manual-changelog:
-    filename: changelog.txt
-    markup-type: markdown
+  filename: CHANGELOG.md
+  markup-type: markdown
