@@ -10,6 +10,20 @@ local COINS = {
 }
 
 
+-- Converts a price in copper into a colored string like 1,234g56s78c.  Like ns.GSC,
+-- it leaves out silver and copper on very large prices.
+function ns.LabeledGSC(cash)
+	local g, s, c = floor(cash/10000), floor(cash/100)%100, cash%100
+	if g > 99999 then s, c = 0, 0 end
+
+	local text = ""
+	if g > 0 then text = text.. "|cffffd700".. BreakUpLargeNumbers(g).. "g|r" end
+	if s > 0 then text = text.. "|cffc7c7cf".. s.. "s|r" end
+	if c > 0 then text = text.. "|cffeda55f".. c.. "c|r" end
+	return text
+end
+
+
 -- The coins are separate textures.  With icons inside the text (as made by
 -- GetMoneyString) the game measures the width wrong, and the coins don't line up
 -- from row to row.
@@ -52,6 +66,9 @@ local function SetPrice(self, price)
 	if price > 0 then
 		if ns.db.moneyformat == "numbers" then
 			self.text:SetText(ns.GSC(price))
+			width = self.text:GetStringWidth()
+		elseif ns.db.moneyformat == "labels" then
+			self.text:SetText(ns.LabeledGSC(price))
 			width = self.text:GetStringWidth()
 		elseif GetCVarBool("colorblindMode") then
 			-- Uses letters instead of coins

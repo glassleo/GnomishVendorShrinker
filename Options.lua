@@ -80,7 +80,11 @@ function ns.RegisterOptions(onchange)
 	AddDropdown(
 		category, "GnomishVendorShrinker_MoneyFormat", "moneyformat",
 		"Money format", "How gold, silver and copper prices are shown",
-		{{"coins", GetMoneyString(SAMPLEPRICE, true)}, {"numbers", ns.GSC(SAMPLEPRICE)}},
+		{
+			{"coins", GetMoneyString(SAMPLEPRICE, true)},
+			{"numbers", ns.GSC(SAMPLEPRICE)},
+			{"labels", ns.LabeledGSC(SAMPLEPRICE)},
+		},
 		OnChange
 	)
 	UpdatePreview = AddRowPreview(category)
