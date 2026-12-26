@@ -72,7 +72,7 @@ function ns.RegisterOptions(onchange)
 
 	AddDropdown(
 		category, "GnomishVendorShrinker_RowSize", "rowsize",
-		"Row size", "The size of the rows in the vendor list",
+		"Size", "The size of the rows in the vendor list",
 		{{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}},
 		OnChange
 	)
