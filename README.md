@@ -9,8 +9,8 @@ GnomishAuctionShrinker.  GVS brings an interface similar to Auctioneer's
 * Clicking an item simply buys it, instead of picking up the item
 * Alt-click buys a full stack (or as close to a full stack as is possible for
   limited-stock items)
-* Buy any number of an item with the arrow button next to its price, or with
-  shift-right-click if you pick that in the options
+* Buy any number of an item with the arrow button next to its price, with
+  shift-right-click, or both, picked in the options
 * Ctrl- and shift-click behave as default (dress-up and paste link, respectively)
 * Recipes you do not yet know are highlighted in blue
 * Items you cannot use are highlighted in red

@@ -91,7 +91,7 @@ function ns.RegisterOptions(onchange)
 	AddDropdown(
 		category, "GnomishVendorShrinker_SplitStack", "splitstack",
 		"Stack splitting", "How to choose the number of items to buy",
-		{{"button", "Arrow button"}, {"click", "Shift-right-click"}},
+		{{"button", "Button"}, {"click", "Shift-Right Click"}, {"both", "Both"}},
 		OnChange
 	)
 	UpdatePreview = AddRowPreview(category)

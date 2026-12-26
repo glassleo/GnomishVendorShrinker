@@ -45,7 +45,7 @@ local function OnClick(self, button)
 	if IsAltKeyDown() and not hasaltcurrency then
 		self:BuyItem(true)
 
-	elseif ns.db.splitstack == "click" and button == "RightButton" and IsShiftKeyDown() then
+	elseif ns.db.splitstack ~= "button" and button == "RightButton" and IsShiftKeyDown() then
 		ns.OpenSplitStack(self, id)
 
 	elseif IsModifiedClick() then
@@ -179,7 +179,7 @@ local function SetLayout(self, layout)
 	self.AltCurrency.font = layout.costfont
 
 	-- Without the arrow button, the price moves to the edge of the row
-	local hasbutton = ns.db.splitstack == "button"
+	local hasbutton = ns.db.splitstack ~= "click"
 	self.popout:SetShown(hasbutton)
 	if hasbutton then
 		self.ItemPrice:SetPoint("RIGHT", self.popout, "LEFT", -2, 0)
