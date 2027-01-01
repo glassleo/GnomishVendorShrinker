@@ -1,7 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-	<!-- Holds the row preview in the options panel.  It has to be an EventFrame, that
-	     makes the panel update its scrolling when the height changes. -->
-	<EventFrame name="GnomishVendorShrinkerPreviewTemplate" virtual="true">
+	<!-- The preview's place in the options panel. As an EventFrame it can tell the panel
+	     that its height changed, so the scrolling stays right. -->
+	<EventFrame name="GoblinVendorShrinkerPreviewTemplate" virtual="true">
 		<Size x="280" y="96"/>
 		<Layers>
 			<Layer level="OVERLAY">
